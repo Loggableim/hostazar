@@ -767,14 +767,14 @@
 <h2>Systemanforderungen für einen Icarus Game Server</h2>
 <p>Die offiziellen Mindestanforderungen für einen Icarus Dedicated Server wurden von RocketWerkz im Laufe der Early-Access-Phase mehrfach angepasst. Aktuell gelten für eine flüssige Spielerfahrung mit 4 bis 8 Spielern folgende Eckdaten als Richtwert: mindestens 8 GB RAM, ein moderner Quad-Core-Prozessor mit hoher Single-Core-Leistung sowie 30 GB SSD-Speicherplatz für Basisinstallation, Welten und <a href="/artikel/backup-strategien-vps-server-2026.html" title="VPS Backup Strategien">Backup</a>s.</p>
 <p>Die Icarus-Engine basiert auf der Unreal Engine 4 und ist überraschend CPU-hungrig, da viele Berechnungen – insbesondere die KI der Wildtiere, das Höhlensystem und die Wettereffekte – auf dem Server ausgeführt werden. Eine hohe Single-Core-Leistung ist daher wichtiger als eine hohe Kernanzahl. Aktuelle AMD EPYC- oder Intel Xeon-Prozessoren der neuesten Generation eignen sich hervorragend, da sie sowohl Single-Core-Taktraten von über 3,5 GHz als auch genügend Reserven für Hintergrundprozesse bieten.</p>
-<p>Der Arbeitsspeicher skaliert direkt mit der Anzahl der Spieler und der Komplexität der Spielwelt. Für kleine Gruppen bis 8 Spieler reichen 8 GB RAM, ab 16 Spielern sollten mindestens 16 GB zur Verfügung stehen. Wer mit Mods spielt, muss zusätzlich 2 bis 6 GB einplanen, da Mods oft zusätzliche Assets, Skripte und Speicherstrukturen laden. Im professionellen Icarus Server Hosting setzt hostazar deshalb auf dedizierte Ressourcen, die nicht mit anderen Kunden geteilt werden.</p>
+<p>Der Arbeitsspeicher skaliert direkt mit der Anzahl der Spieler und der Komplexität der Spielwelt. Für kleine Gruppen bis 8 Spieler reichen 8 GB RAM, ab 16 Spielern sollten mindestens 16 GB zur Verfügung stehen. Wer mit Mods spielt, muss zusätzlich 2 bis 6 GB einplanen, da Mods oft zusätzliche Assets, Skripte und Speicherstrukturen laden.</p>
 <p>Beim Speicherplatz gilt: Pro gespeicherte Spielwelt sollten 5 bis 10 GB eingeplant werden. Wer regelmäßig Welten wechselt oder verschiedene Szenarien parallel testet, benötigt schnell 50 bis 100 GB. Eine SSD ist Pflicht, da lange Ladezeiten den Spielfluss empfindlich stören. NVMe-SSDs reduzieren die Ladezeiten im Vergleich zu SATA-SSDs nochmals um den Faktor drei bis fünf.</p>
 
 <h2>VPS vs. Dedicated Server: Welche Infrastruktur ist ideal für Icarus?</h2>
 <p>Die Wahl zwischen einem Virtual Private Server (VPS) und einem physischen Dedicated Server hängt von mehreren Faktoren ab: Spielerzahl, gewünschte Uptime, Budget und technischer Komplexität. Für die meisten Heimgamer-Communities ist ein VPS die beste Wahl, da er ein hervorragendes Preis-Leistungs-Verhältnis bietet und trotzdem dedizierte Ressourcen garantiert.</p>
 <p>Ein VPS basiert auf moderner Virtualisierungstechnologie (KVM, Hyper-V oder VMware), bei der die physischen Ressourcen eines Host-Servers in isolierte Container aufgeteilt werden. Im Gegensatz zu klassischem Shared Hosting hat ein VPS garantierte CPU-Kerne, garantierten RAM und garantierten Storage. Das bedeutet, dass die Icarus-Server-Performance nicht durch Nachbarn beeinträchtigt wird, die auf demselben Host intensive Prozesse ausführen.</p>
 <p>Ein Dedicated Server lohnt sich erst ab größeren Communities mit 30+ Spielern, professionellen Streaming-Sessions oder wenn extrem viele Mods gleichzeitig geladen werden. Die monatlichen Kosten liegen je nach Anbieter zwischen 80 und 300 Euro, während ein leistungsfähiger VPS bereits ab 12 Euro pro Monat verfügbar ist. Für die meisten Hobby-Gilden ist ein VPS daher die wirtschaftlich rationale Entscheidung.</p>
-<p>Hostazars Icarus Server Hosting basiert vollständig auf KVM-virtualisierten VPS-Instanzen mit garantierten Ressourcen, NVMe-SSDs und einer 1-Gbit/s-Netzwerkanbindung. Dies gewährleistet niedrige Latenzen – auch beim Verbinden von Spielern aus unterschiedlichen europäischen Ländern – und eine gleichbleibend hohe Performance zu jeder Tages- und Nachtzeit.</p>
+<p>Dies gewährleistet niedrige Latenzen – auch beim Verbinden von Spielern aus unterschiedlichen europäischen Ländern – und eine gleichbleibend hohe Performance zu jeder Tages- und Nachtzeit.</p>
 
 <h2>Installation des Icarus Dedicated Servers auf einem VPS</h2>
 <p>Die Installation eines Icarus-Servers auf einem Linux-VPS unterscheidet sich grundsätzlich von der auf einem Windows-Server, da RocketWerkz für Linux eine reine Konsolenapplikation bereitstellt. Wer mit Linux-Grundlagen vertraut ist, kann die Installation in etwa 20 bis 30 Minuten durchführen.</p>
@@ -803,7 +803,7 @@ bAllowJoinInProgress=True
 MaxSlots=8
 bIsLan=False</code></pre>
 <p>Für eine flüssige Performance empfiehlt es sich, die <code>ServerSettings.ini</code> anzupassen. Wichtige Werte sind die Tickrate (Standard: 30), die Sichtweite für KI-Berechnungen und die Anzahl der gleichzeitig spawnbaren Wildtiere. Eine Reduzierung dieser Werte kann die CPU-Last um bis zu 30 % senken, ohne dass die Spielerfahrung spürbar leidet.</p>
-<p>Wer mehrere Spielwelten parallel betreiben möchte, kann verschiedene Ports verwenden. Standardmäßig nutzt Icarus die UDP-Ports 17777 und 7777. Beim Hosting über hostazar können diese Ports bequem im Webinterface freigeschaltet werden, ohne dass manuelle Firewall-Konfigurationen auf dem VPS nötig sind.</p>
+<p>Wer mehrere Spielwelten parallel betreiben möchte, kann verschiedene Ports verwenden. Standardmäßig nutzt Icarus die UDP-Ports 17777 und 7777.</p>
 
 <h2>Automatisches Backup und Update des Servers</h2>
 <p>Ein professionelles Icarus Server Hosting zeichnet sich durch automatisierte Backups aus, die im Ernstfall – etwa bei einem versehentlichen Welt-Crash oder Datenverlust durch fehlerhafte Mods – eine schnelle Wiederherstellung ermöglichen. Manuelle Backups sind möglich, aber fehleranfällig, weshalb ein Cronjob-basierter Ansatz empfehlenswert ist.</p>
@@ -819,18 +819,18 @@ find $BACKUP_DIR -type f -mtime +7 -delete</code></pre>
 <p>Updates des Icarus Servers werden von RocketWerkz regelmäßig veröffentlicht und enthalten Bugfixes, Balancing-Anpassungen und gelegentlich neue Inhalte. Über SteamCMD lässt sich der Server mit dem gleichen Befehl wie bei der Erstinstallation aktualisieren:</p>
 <pre><code>./steamcmd.sh +login anonymous +force_install_dir ~/icarus \
 +app_update 2089330 validate +quit</code></pre>
-<p>Hostazars Managed-Icarus-Hosting aktualisiert Server automatisch, sobald neue Versionen verfügbar sind. Kunden können im Webinterface festlegen, ob Updates sofort, zeitversetzt oder nach manueller Freigabe eingespielt werden sollen.</p>
+<p>Kunden können im Webinterface festlegen, ob Updates sofort, zeitversetzt oder nach manueller Freigabe eingespielt werden sollen.</p>
 
 <h2>Sicherheit und DDoS-Schutz für Icarus Server</h2>
 <p>Sobald ein Server öffentlich erreichbar ist, besteht grundsätzlich die Gefahr von DDoS-Attacken, Brute-Force-Logins und Exploits. Ein dediziertes Icarus Server Hosting sollte daher mehrere Sicherheitsebenen umfassen: Netzwerk-Firewall, DDoS-Filterung, fail2ban und regelmäßige Sicherheitsupdates des Betriebssystems.</p>
-<p>Auf Netzwerkebene filtert eine gehärtete iptables- oder nftables-Konfiguration unerwünschten Traffic heraus, bevor er den Icarus-Serverprozess überhaupt erreicht. Hostazar setzt zusätzlich auf professionelle DDoS-Mitigation, die selbst volumetrische Angriffe im Bereich von mehreren hundert Gigabit pro Sekunde absorbieren kann, ohne dass der eigentliche Spielserver beeinträchtigt wird.</p>
+<p>Auf Netzwerkebene filtert eine gehärtete iptables- oder nftables-Konfiguration unerwünschten Traffic heraus, bevor er den Icarus-Serverprozess überhaupt erreicht.</p>
 <p>Auf Anwendungsebene empfiehlt sich die Verwendung des privaten Server-Passworts, das in der <code>GameUserSettings.ini</code> hinterlegt wird. Zusätzlich sollte der Serveradministrator die IP-Whitelist-Funktion aktivieren, falls nur bekannte Freunde Zugriff erhalten sollen. Bei öffentlichen Servern ist die Aktivierung des Anti-Cheat-Modus empfehlenswert, der verdächtige Spielaktionen erkennt und protokolliert.</p>
-<p>Regelmäßige Updates des Betriebssystems schließen bekannte Sicherheitslücken. Ein einfacher Cronjob, der wöchentlich <code>apt update && apt upgrade</code> ausführt und die Ergebnisse per E-Mail zustellt, reicht für die meisten Hobby-Setups aus. Hostazar übernimmt diese Aufgaben im Rahmen des Managed-Hostings und informiert Kunden proaktiv über sicherheitsrelevante Updates.</p>
+<p>Regelmäßige Updates des Betriebssystems schließen bekannte Sicherheitslücken. Ein einfacher Cronjob, der wöchentlich apt update &amp;&amp; apt upgrade ausführt und die Ergebnisse per E-Mail zustellt, reicht für die meisten Hobby-Setups aus.</p>
 
 <h2>Performance-Tuning: Mehr Spieler auf dem Icarus Server</h2>
 <p>Die Performance eines Icarus Servers hängt von vielen Faktoren ab: CPU-Architektur, RAM-Geschwindigkeit, Speicher-I/O, Netzwerklatenz und Anzahl der gleichzeitigen Spieler. Wer die maximale Spieleranzahl aus seiner Hosting-Lösung herausholen möchte, sollte gezielt an diesen Stellschrauben drehen.</p>
 <p>Eine der wichtigsten Maßnahmen ist die Wahl einer Single-Core-starken CPU. Moderne AMD EPYC 7003- und 9004-Serien erreichen Boost-Taktraten von bis zu 4,1 GHz und eignen sich daher hervorragend für Icarus. Bei Intel sind die Xeon E-2300- und Scalable-Series-Prozessoren der vierten und fünften Generation empfehlenswert, da sie ebenfalls hohe Single-Core-Leistungen liefern.</p>
-<p>Auch der Arbeitsspeicher sollte möglichst schnell sein. DDR4-3200 oder DDR5-4800 reduziert Latenzen bei Speicherzugriffen und entlastet die CPU. Beim Festplattensubsystem ist NVMe Pflicht; SATA-SSDs können bei großen Spielwelten zum Flaschenhals werden. Hostazar setzt ausschließlich auf NVMe-SSDs der Enterprise-Klasse, die IOPS-Werte von über 500.000 erreichen.</p>
+<p>Auch der Arbeitsspeicher sollte möglichst schnell sein. DDR4-3200 oder DDR5-4800 reduziert Latenzen bei Speicherzugriffen und entlastet die CPU. Beim Festplattensubsystem ist NVMe Pflicht; SATA-SSDs können bei großen Spielwelten zum Flaschenhals werden.</p>
 <p>Die Netzwerkanbindung sollte mindestens 1 Gbit/s betragen, um Latenzspitzen bei vielen gleichzeitigen Spielern zu vermeiden. Idealerweise liegt der Server in einem gut angebundenen Rechenzentrum, etwa in Frankfurt am Main, Amsterdam oder Helsinki. Diese Standorte bieten kurze Wege zu den meisten europäischen Spielern und minimieren die durchschnittliche Ping-Zeit.</p>
 
 <h2>Kosten eines Icarus Server Hostings im Überblick</h2>
@@ -846,8 +846,8 @@ find $BACKUP_DIR -type f -mtime +7 -delete</code></pre>
 <tr><td>Pro</td><td>64 GB</td><td>12 vCores</td><td>500 GB NVMe</td><td>bis 40</td><td>ab 69 €</td></tr>
 </tbody>
 </table>
-<p>Zusätzlich zum Grundpreis können je nach Anbieter Kosten für zusätzliche Domains, dedizierte IP-Adressen, Backups oder Premium-DDoS-Schutz anfallen. Bei hostazar sind automatische tägliche Backups, 1-Gbit/s-Anbindung und Basis-DDoS-Schutz bereits inklusive – Kunden sehen also von Anfang an den Endpreis ohne versteckte Aufschläge.</p>
-<p>Wer seinen Icarus-Server nur gelegentlich – etwa für Wochenend-Sessions – benötigt, kann auf Stunden- oder Tagesbasis buchen. Diese Abrechnungsmodelle sind besonders günstig, wenn der Server nicht durchgängig laufen muss. Hostazar bietet sowohl monatsbasierende als auch flexible Abrechnungsmodelle an, sodass Hobby-Gamer und professionelle Communities gleichermaßen bedient werden.</p>
+<p>Zusätzlich zum Grundpreis können je nach Anbieter Kosten für zusätzliche Domains, dedizierte IP-Adressen, Backups oder Premium-DDoS-Schutz anfallen.</p>
+<p>Wer seinen Icarus-Server nur gelegentlich – etwa für Wochenend-Sessions – benötigt, kann auf Stunden- oder Tagesbasis buchen. Diese Abrechnungsmodelle sind besonders günstig, wenn der Server nicht durchgängig laufen muss.</p>
 
 <h2>Mods und Custom Content auf dem Icarus Server</h2>
 <p>Mods erweitern Icarus um neue Gegenstände, Gebäude, Tierarten, Wettereffekte und Spielmechaniken. Sie werden über das Steam-Workshop-System verteilt und lassen sich auf einem dedizierten Server relativ einfach einbinden. Die Steam-Workshop-ID des Mods wird in der <code>GameUserSettings.ini</code> hinterlegt, der Server lädt die Mod-Inhalte dann automatisch beim Start.</p>
@@ -862,13 +862,13 @@ bAllowJoinInProgress=True
 +ModIDs=2831987654
 +ModIDs=2856321987</code></pre>
 <p>Bei der Verwendung vieler Mods steigt die RAM-Belastung des Servers spürbar an, da jedes Mod-Paket zusätzliche Assets, Texturen und Skripte in den Speicher lädt. Außerdem können inkompatible Mods zu Server-Crashes führen, weshalb vor dem produktiven Einsatz ausführliche Tests empfehlenswert sind.</p>
-<p>Hostazar stellt im Rahmen des Managed-Hostings ein Webinterface bereit, mit dem Mods per Mausklick aktiviert und deaktiviert werden können. Das System überprüft automatisch die Kompatibilität der Mods und informiert den Administrator, falls ein Mod mit dem aktuellen Server-Build inkompatibel sein sollte. So gelingt der Einstieg in die modifizierte Icarus-Welt auch ohne tiefgreifende Linux-Kenntnisse.</p>
+<p>Das System überprüft automatisch die Kompatibilität der Mods und informiert den Administrator, falls ein Mod mit dem aktuellen Server-Build inkompatibel sein sollte. So gelingt der Einstieg in die modifizierte Icarus-Welt auch ohne tiefgreifende Linux-Kenntnisse.</p>
 
-<h2>Warum hostazar die beste Wahl für Icarus Server Hosting ist</h2>
-<p>Hostazar kombiniert leistungsfähige KVM-VPS-Hardware mit einem speziell auf Game-Server-Anforderungen optimierten Netzwerk. Die Rechenzentren in Frankfurt, Helsinki und Amsterdam bieten exzellente Anbindungen an alle großen europäischen Internetknoten und sorgen für niedrige Latenzen bei Spielern aus Deutschland, Österreich, der Schweiz, Skandinavien und den Benelux-Staaten.</p>
-<p>Das Besondere am hostazar-Service ist das durchdachte Webinterface, das speziell für Game-Server-Administration entwickelt wurde. Über das Interface lassen sich Server starten, stoppen, neu starten, Konfigurationsdateien bearbeiten, Mods verwalten, Backups anstoßen und Live-Konsolenausgaben einsehen. Auch die Installation eines neuen Icarus-Servers gelingt mit wenigen Klicks – ein vorkonfiguriertes Image übernimmt die komplette Grundinstallation.</p>
-<p>Der Support von hostazar ist 24/7 erreichbar und besteht aus echten Game-Server-Experten, die nicht nur Linux-, sondern auch Icarus-spezifische Fragen beantworten können. Bei technischen Problemen – etwa nach einem fehlgeschlagenen Update oder einem Mod-Konflikt – steht das Support-Team mit Rat und Tat zur Seite. Kunden profitieren von kurzen Reaktionszeiten und transparenten Kommunikationskanälen.</p>
-<p>Nicht zuletzt überzeugt hostazar mit einem fairen Preismodell ohne versteckte Kosten. Die Preise auf der Webseite entsprechen den tatsächlichen monatlichen Kosten, automatische Backups, DDoS-Schutz und 1-Gbit/s-Anbindung sind bereits inklusive. Wer auf der Suche nach einem zuverlässigen, performanten und einfach zu bedienenden Icarus Server Hosting ist, findet in hostazar den idealen Partner.</p>
+<h2>Die Wahl des richtigen Anbieters</h2>
+<p>Die Rechenzentren in Frankfurt, Helsinki und Amsterdam bieten exzellente Anbindungen an alle großen europäischen Internetknoten und sorgen für niedrige Latenzen bei Spielern aus Deutschland, Österreich, der Schweiz, Skandinavien und den Benelux-Staaten.</p>
+<p>Über das Interface lassen sich Server starten, stoppen, neu starten, Konfigurationsdateien bearbeiten, Mods verwalten, Backups anstoßen und Live-Konsolenausgaben einsehen. Auch die Installation eines neuen Icarus-Servers gelingt mit wenigen Klicks – ein vorkonfiguriertes Image übernimmt die komplette Grundinstallation.</p>
+<p>Bei technischen Problemen – etwa nach einem fehlgeschlagenen Update oder einem Mod-Konflikt – steht das Support-Team mit Rat und Tat zur Seite. Kunden profitieren von kurzen Reaktionszeiten und transparenten Kommunikationskanälen.</p>
+<p>Wer auf der Suche nach einem zuverlässigen, performanten und einfach zu bedienenden Icarus Server Hosting ist, findet in hostazar den idealen Partner.</p>
   <a href="/artikel/valheim-server-vps-mieten-2026.html" class="card-img-link">
     <div class="card-img"><img src="/images/valheim-server-vps-mieten-2026.webp" alt="Valheim Server mieten oder auf VPS hosten: Kosten, Mods, Performance 2026" loading="lazy" width="400" height="200"></div>
   </a>
@@ -886,6 +886,7 @@ bAllowJoinInProgress=True
   </div>
 
 
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
