@@ -771,7 +771,7 @@
 
 <h2>Systemvoraussetzungen für Portainer auf einem VPS</h2>
 <p>Die minimalen Anforderungen an einen VPS für den Betrieb von Portainer sind erstaunlich gering. Portainer selbst benötigt lediglich einen einzigen schlanken Container, der mit etwa 100 MB RAM und minimaler CPU-Last auskommt. Für die zu verwaltenden Workloads sollte der VPS jedoch deutlich leistungsfähiger dimensioniert sein.</p>
-<p>Als Faustregel empfiehlt hostazar.com für einen typischen Produktiv-VPS mindestens 4 vCPUs, 8 GB RAM und 80 GB NVMe-SSD-Speicher. Diese Konfiguration erlaubt es, neben Portainer noch 10 bis 20 produktive Container mit moderater Auslastung zu betreiben. Für größere Setups mit Kubernetes oder Docker Swarm empfehlen wir VPS-Tarife mit 8 vCPUs und 16 GB RAM.</p>
+<p>Diese Konfiguration erlaubt es, neben Portainer noch 10 bis 20 produktive Container mit moderater Auslastung zu betreiben. Für größere Setups mit Kubernetes oder Docker Swarm empfehlen wir VPS-Tarife mit 8 vCPUs und 16 GB RAM.</p>
 <p>Folgende Tabelle zeigt die empfohlenen Mindestanforderungen je nach Einsatzszenario:</p>
 <table border="1" cellpadding="8" cellspacing="0">
 <thead>
@@ -1220,7 +1220,7 @@ docker run -d \
 <p>Wer noch keinen VPS hat und Portainer ausprobieren möchte, kann dies in wenigen Minuten mit einer kleinen Instanz tun. Anbieter wie Hetzner, Netcup oder IONOS stellen Server mit Portainer-Vorinstallationen bereit, und auch über die gängigen Cloud-Plattformen lässt sich Portainer in unter zehn Minuten deployen. Die Lernkurve ist flach, der Funktionsumfang groß – ein ideales Werkzeug für alle, die Container-Technologie produktiv einsetzen möchten.</p>
 <h2>Portainer auf einem VPS einrichten: Das ultimative Docker-Management für 2026</h2>
 <p>Docker hat die Art und Weise, wie wir Anwendungen entwickeln, deployen und betreiben, grundlegend revolutioniert. Doch mit der wachsenden Zahl von Containern wird das Management auf der Kommandozeile schnell unübersichtlich. Hier kommt Portainer ins Spiel: Die webbasierte Verwaltungsoberfläche macht die Container-Administration auch für weniger Linux-Experten zugänglich und bietet gleichzeitig Power-Usern tiefe Kontrolle über alle Docker-Ressourcen.</p>
-<p>In diesem umfassenden Guide zeigen wir Ihnen Schritt für Schritt, wie Sie Portainer auf einem hostazar.com VPS installieren, konfigurieren und produktiv nutzen. Wir decken sowohl die Community Edition (CE) als auch die kommerzielle Business Edition ab, gehen auf Sicherheitsaspekte ein und zeigen typische Workflows aus der Praxis.</p>
+<p>Wir decken sowohl die Community Edition (CE) als auch die kommerzielle Business Edition ab, gehen auf Sicherheitsaspekte ein und zeigen typische Workflows aus der Praxis.</p>
 <p>Portainer hat sich seit seiner ersten Veröffentlichung 2017 zum De-facto-Standard für Docker-Management-GUIs entwickelt. Mit über 25 Millionen Downloads und einer aktiven Community ist die Lösung ausgereift, stabil und wird kontinuierlich weiterentwickelt. Die Version 2.x bringt umfassende Kubernetes-Unterstützung mit, sodass Sie später bei Bedarf problemlos in die Cloud-native-Welt wechseln können.</p>
 
 <h2>Was ist Portainer und warum brauchen Sie es?</h2>
@@ -1230,7 +1230,7 @@ docker run -d \
 
 <h2>Systemvoraussetzungen und Vorbereitung</h2>
 <p>Bevor wir mit der Installation beginnen, sollten wir die Systemvoraussetzungen klären. Portainer selbst ist extrem ressourcenschonend: Der Server-Container benötigt etwa 50-100 MB RAM und vernachlässigbare CPU-Ressourcen. Die Anforderungen an den Host-Server werden also primär durch die zu verwaltenden Container bestimmt, nicht durch Portainer selbst.</p>
-<p>Als Mindestvoraussetzung empfehlen wir einen vServer mit 2 vCPUs, 4 GB RAM und 50 GB SSD-Speicher. Für produktive Umgebungen mit vielen Containern sollten Sie 4 vCPUs und 8 GB RAM einplanen. hostazar.com bietet verschiedene VPS-Tarife, die diese Anforderungen erfüllen – vom Einsteiger-Tariff bis hin zu leistungsstarken Dedicated-Resources-Varianten.</p>
+<p>Als Mindestvoraussetzung empfehlen wir einen vServer mit 2 vCPUs, 4 GB RAM und 50 GB SSD-Speicher.</p>
 
 <table>
 <thead>
@@ -1448,7 +1448,7 @@ docker run --rm \
 # Portainer-Container neu starten
 docker restart portainer</code></pre>
 
-<p>Wir empfehlen, das Backup in eine automatisierte Backup-Routine einzubinden, die das Portainer-Volume zusammen mit den Daten-Volumes Ihrer Anwendungen sichert. Bei hostazar.com können Sie zusätzlich Snapshots des gesamten VPS erstellen, die als zusätzliche Sicherheitsebene dienen. Eine 3-2-1-Backup-Strategie mit Off-Side-Kopien in S3 oder einem anderen Standort ist empfehlenswert.</p>
+<p>Wir empfehlen, das Backup in eine automatisierte Backup-Routine einzubinden, die das Portainer-Volume zusammen mit den Daten-Volumes Ihrer Anwendungen sichert. Eine 3-2-1-Backup-Strategie mit Off-Side-Kopien in S3 oder einem anderen Standort ist empfehlenswert.</p>
 
 <h2>Portainer Business Edition: Wann lohnt sich das Upgrade?</h2>
 <p>Die Community Edition von Portainer ist für die meisten Anwendungsfälle völlig ausreichend. Sie bietet alle Kernfunktionen, ist Open Source (ZPL-Lizenz) und kann ohne Lizenzkosten produktiv eingesetzt werden. Es gibt jedoch Szenarien, in denen die kommerzielle Business Edition (BE) sinnvoll ist: Unternehmen mit Compliance-Anforderungen, große Teams mit vielen Nutzern oder Setups, die erweiterte Sicherheitsfunktionen benötigen.</p>
@@ -1470,6 +1470,7 @@ docker restart portainer</code></pre>
   </div>
 
 
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
