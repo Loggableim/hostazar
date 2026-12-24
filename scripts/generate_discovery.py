@@ -24,13 +24,13 @@ def generate(root):
     sitemap = E.Element('{' + NS + '}urlset')
     urls = set()
     for path in root.glob('*.html'):
-        urls.add(BASE + ('/' if path.name == 'index.html' else '/' + path.name))
-    for path in (root / name / 'index.html' for name in ('gaming', 'webhosting', 'ki-llm', 'devops')):
-        if not path.is_file():
+        urls.add(BASE + ('/' if path.name == 'index.html' else '/' + path.name.removesuffix('.html')))
+    for name in ('gaming', 'webhosting', 'ki-llm', 'devops'):
+        if not (root / name / 'index.html').is_file():
             continue
-        urls.add(BASE + '/' + path.relative_to(root).as_posix())
-    urls.discard(BASE + '/404.html')
-    urls.update(BASE + '/artikel/' + s + '.html' for s in slugs)
+        urls.add(BASE + '/' + name + '/')
+    urls.discard(BASE + '/404')
+    urls.update(BASE + '/artikel/' + s for s in slugs)
     for url in sorted(urls):
         E.SubElement(E.SubElement(sitemap, '{' + NS + '}url'), '{' + NS + '}loc').text = url
     rss = E.Element('rss', version='2.0')
@@ -40,7 +40,7 @@ def generate(root):
     for a in sorted(articles, key=lambda a: (a['date'], a['slug']), reverse=True):
         date = datetime.fromisoformat(a['date']).replace(tzinfo=timezone.utc)
         item = E.SubElement(ch, 'item')
-        url = BASE + '/artikel/' + a['slug'] + '.html'
+        url = BASE + '/artikel/' + a['slug']
         for tag, value in [('title', a['title']), ('link', url), ('description', a.get('excerpt', '')), ('pubDate', format_datetime(date))]:
             E.SubElement(item, tag).text = value
         E.SubElement(item, 'guid', isPermaLink='true').text = url

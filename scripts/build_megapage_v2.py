@@ -41,7 +41,7 @@ def h(s):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&#39;')
 
 def article_url(slug):
-    return SITE_URL + '/artikel/' + slug + '.html'
+    return SITE_URL + '/artikel/' + slug
 
 def article_path(slug):
     return os.path.join(BASE, 'artikel', slug + '.html')
@@ -239,7 +239,7 @@ def build_mega_nav_html():
             slug = a['slug']
             img = a.get('image', '')
             atitle = h(a['title'])
-            lines.append('            <a href="/artikel/' + slug + '.html" class="mega-item">')
+            lines.append('            <a href="/artikel/' + slug + '" class="mega-item">')
             if img:
                 lines.append('              <img src="/images/' + img + '" alt="" loading="lazy" width="36" height="36">')
             lines.append('              <span class="mega-title">' + atitle + '</span>')
@@ -251,7 +251,7 @@ def build_mega_nav_html():
             slug = a['slug']
             img = a.get('image', '')
             atitle = h(a['title'])
-            lines.append('            <a href="/artikel/' + slug + '.html" class="mega-item">')
+            lines.append('            <a href="/artikel/' + slug + '" class="mega-item">')
             if img:
                 lines.append('              <img src="/images/' + img + '" alt="" loading="lazy" width="36" height="36">')
             lines.append('              <span class="mega-title">' + atitle + '</span>')
@@ -262,7 +262,7 @@ def build_mega_nav_html():
         lines.append('      </li>')
 
     lines += [
-        '      <li><a href="/about.html">&#220;ber</a></li>',
+        '      <li><a href="/about">&#220;ber</a></li>',
         '    </ul>',
         '  </div>',
         '</nav>',
@@ -280,7 +280,7 @@ def build_footer():
         arts = CAT_GROUPS.get(cat_key, [])[:5]
         cats_html += '      <div class="footer-links-columns"><h5>' + h(name) + '</h5>\n'
         for a in arts:
-            cats_html += '        <a href="/artikel/' + a['slug'] + '.html">' + h(a['title']) + '</a>\n'
+            cats_html += '        <a href="/artikel/' + a['slug'] + '">' + h(a['title']) + '</a>\n'
         cats_html += '        <a href="/' + cat_key + '/" style="color:var(--accent)">Alle &rarr;</a>\n      </div>\n'
 
     return '''
@@ -297,8 +297,8 @@ def build_footer():
     <div class="footer-bottom">
       <span>&copy; ''' + str(year) + ''' hostazar.com</span>
       <span>
-        <a href="/impressum.html">Impressum</a> &middot;
-        <a href="/datenschutz.html">Datenschutz</a> &middot;
+        <a href="/impressum">Impressum</a> &middot;
+        <a href="/datenschutz">Datenschutz</a> &middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>
       </span>
     </div>
@@ -334,7 +334,7 @@ def render_blog_card(a, color_map=None):
         img_html = '<span class="placeholder-icon">&#128196;</span>'
 
     return '''<article class="blog-card">
-  <a href="/artikel/''' + a['slug'] + '''.html" class="card-img-link">
+  <a href="/artikel/''' + a['slug'] + '''" class="card-img-link">
     <div class="card-img">''' + img_html + '''</div>
   </a>
   <div class="card-body">
@@ -343,10 +343,10 @@ def render_blog_card(a, color_map=None):
       <span>''' + date_display + '''</span>
       <span>''' + a.get('readingTime', '?') + ''' Min</span>
     </div>
-    <h3><a href="/artikel/''' + a['slug'] + '''.html">''' + h(a['title']) + '''</a></h3>
+    <h3><a href="/artikel/''' + a['slug'] + '''">''' + h(a['title']) + '''</a></h3>
     <p class="card-excerpt">''' + h(a.get('excerpt', '')) + '''</p>
     <div class="card-footer">
-      <a href="/artikel/''' + a['slug'] + '''.html" class="read-more">Weiterlesen &rarr;</a>
+      <a href="/artikel/''' + a['slug'] + '''" class="read-more">Weiterlesen &rarr;</a>
     </div>
   </div>
 </article>'''
@@ -624,7 +624,7 @@ def build_all_articles():
 
 def build_legal_page(filename, title, desc, body_inner):
     body = '<main class="static-page"><div class="container">' + body_inner + '</div></main>'
-    canonical = SITE_URL + '/' + filename
+    canonical = SITE_URL + '/' + filename.removesuffix('.html')
     page = page_shell(
         title=title + ' | ' + SITE_NAME,
         desc=desc,
@@ -686,9 +686,9 @@ def build_sitemap():
         lines.append('  </url>')
 
     add_url(SITE_URL + '/', changefreq='daily', priority='1.0')
-    add_url(SITE_URL + '/about.html', changefreq='monthly', priority='0.5')
-    add_url(SITE_URL + '/impressum.html', changefreq='yearly', priority='0.3')
-    add_url(SITE_URL + '/datenschutz.html', changefreq='yearly', priority='0.3')
+    add_url(SITE_URL + '/about', changefreq='monthly', priority='0.5')
+    add_url(SITE_URL + '/impressum', changefreq='yearly', priority='0.3')
+    add_url(SITE_URL + '/datenschutz', changefreq='yearly', priority='0.3')
 
     for cat in KATEGORIEN:
         latest = CAT_GROUPS.get(cat, [])

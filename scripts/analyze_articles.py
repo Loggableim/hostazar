@@ -60,10 +60,12 @@ def audit(root):
                     host == 'amazon.com' or host.endswith('.amazon.com')):
                     if not {'sponsored', 'nofollow'} <= rel:
                         issues.append('Amazon link missing sponsored nofollow')
-                if host == 'hostazar.com' and u.path.startswith('/artikel/') and u.path.endswith('.html'):
-                    target = root / u.path.lstrip('/')
-                    if target.is_file() and target.resolve() != path.resolve():
-                        targets.add(u.path)
+                if host == 'hostazar.com' and u.path.startswith('/artikel/'):
+                    slug = u.path[len('/artikel/'):].removesuffix('.html')
+                    if slug and '/' not in slug:
+                        target = root / 'artikel' / (slug + '.html')
+                        if target.is_file() and target.resolve() != path.resolve():
+                            targets.add('/artikel/' + slug)
             if len(targets) < 2:
                 issues.append(f'Only {len(targets)} distinct existing internal article links')
         errors.extend(f'{path.relative_to(root)}: {issue}' for issue in issues)
