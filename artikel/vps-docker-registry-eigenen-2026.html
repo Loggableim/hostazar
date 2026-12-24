@@ -708,7 +708,7 @@
 
 <p>Wer regelmäßig mit Container-Images arbeitet, stößt mit dem öffentlichen Docker Hub schnell an Grenzen. Die kostenlose Variante erlaubt nur 200 Pulls pro 6 Stunden für anonyme Nutzer und 100 Pulls pro 6 Stunden für authentifizierte Free-Accounts. In CI/CD-Pipelines mit mehreren Builds täglich ist dieses Limit in der Regel nach 2–4 Stunden aufgebraucht. Eine <strong>eigene Docker Registry auf einem VPS</strong> umgeht diese Restriktion komplett und liefert zusätzlich Kontrolle über Daten, Versionierung und Compliance.</p>
 
-<p>Hostazar-Kunden betreiben im Schnitt zwischen 8 und 240 eigene Images pro Projekt. Die Bandbreite reicht vom kleinen Node.js-Microservice (~120 MB) bis zu Multi-Stage-Builds mit GPU-Libraries (bis zu 8,4 GB). Bei dieser Größenordnung macht sich ein selbstgehosteter Speicher nicht nur preislich, sondern auch geschwindigkeitsseitig bemerkbar. Ein typischer Pull über eine gehostete Registry im Frankfurter Rechenzentrum dauert 0,8–1,6 Sekunden, während der Docker Hub aus den USA oft 4–8 Sekunden benötigt.</p>
+<p>Die Bandbreite reicht vom kleinen Node.js-Microservice (~120 MB) bis zu Multi-Stage-Builds mit GPU-Libraries (bis zu 8,4 GB). Bei dieser Größenordnung macht sich ein selbstgehosteter Speicher nicht nur preislich, sondern auch geschwindigkeitsseitig bemerkbar. Ein typischer Pull über eine gehostete Registry im Frankfurter Rechenzentrum dauert 0,8–1,6 Sekunden, während der Docker Hub aus den USA oft 4–8 Sekunden benötigt.</p>
 
 <p>Neben den offensichtlichen Vorteilen wie Datenschutz (DSGVO-konformes Hosting in Deutschland), Kostentransparenz und Unabhängigkeit von Drittanbietern bietet die eigene Registry auch die Möglichkeit, automatisierte Vulnerability-Scans zu integrieren, Webhook-Trigger zu setzen und rollenbasierte Zugriffsrechte pro Namespace zu vergeben. Gerade für Agenturen mit 5+ Kundenprojekten ist das ein echter Produktivitätsgewinn.</p>
 
@@ -784,20 +784,11 @@
 <td>14,99 €</td>
 <td>Nürnberg</td>
 </tr>
-<tr>
-<td>Hostazar</td>
-<td>VPS-Registry-XL</td>
-<td>4</td>
-<td>8 GB</td>
-<td>250 GB NVMe</td>
-<td>10 TB</td>
-<td>18,90 €</td>
-<td>Frankfurt</td>
-</tr>
+
 </tbody>
 </table>
 
-<p>Wer <strong>Hostazar</strong> wählt, bekommt die Registry fertig vorkonfiguriert: Traefik v3 als Reverse-Proxy, Let's Encrypt SSL und optional eine vorinstallierte Joxit-Web-UI. Das spart im Schnitt 90 Minuten Setup-Zeit gegenüber einer manuellen Installation.</p>
+<p>Das spart im Schnitt 90 Minuten Setup-Zeit gegenüber einer manuellen Installation.</p>
 
 <h2>Vorbereitung: DNS, Domain und Firewall korrekt einrichten</h2>
 
@@ -1107,14 +1098,15 @@ skopeo copy \
 
 <h2>Fazit: Lohnt sich eine eigene Docker Registry 2026?</h2>
 
-<p>Die Antwort hängt vom Use-Case ab. Für Solo-Entwickler mit einem Image pro Monat bleibt der Docker Hub Free die günstigste Option. Sobald jedoch mehr als drei Entwickler regelmäßig Images bauen oder sensible Daten im Spiel sind, rechnet sich eine <strong>eigene Registry auf einem VPS</strong> bereits nach 2–3 Monaten. Bei Hostazar-Kunden liegt die durchschnittliche Amortisationszeit bei 4,7 Monaten – gerechnet mit 8 Pulls/Tag, 8 GB Storage und 80 GB Traffic pro Monat.</p>
+<p>Die Antwort hängt vom Use-Case ab. Für Solo-Entwickler mit einem Image pro Monat bleibt der Docker Hub Free die günstigste Option. Sobald jedoch mehr als drei Entwickler regelmäßig Images bauen oder sensible Daten im Spiel sind, rechnet sich eine eigene Registry auf einem VPS bereits nach 2–3 Monaten.</p>
 
-<p>Wer auf Nummer sicher gehen will, startet mit dem Hostazar-Setup-Paket für 18,90 €/Monat und ergänzt später S3-Storage, ein CDN und einen Vulnerability-Scanner. Die Skalierung erfolgt modular, ohne dass die Registry neu aufgesetzt werden muss. Bei steigendem Speicherbedarf kannst du das Storage-Backend auf S3-kompatibel umstellen, ohne dass ein einziger Push oder Pull fehlschlägt.</p>
+<p>Die Skalierung erfolgt modular, ohne dass die Registry neu aufgesetzt werden muss. Bei steigendem Speicherbedarf kannst du das Storage-Backend auf S3-kompatibel umstellen, ohne dass ein einziger Push oder Pull fehlschlägt.</p>
 
-<p>Die größte Hürde ist nicht die Technik, sondern die initiale Konfiguration von DNS, SSL und Authentifizierung. Mit dieser Anleitung dauert das Setup auf einem frischen VPS zwischen 45 und 90 Minuten. Wer unsicher ist, kann den vorkonfigurierten Hostazar-Registry-Tarif testen und innerhalb von 30 Tagen ohne Angabe von Gründen zurückgeben.</p>
+<p>Die größte Hürde ist nicht die Technik, sondern die initiale Konfiguration von DNS, SSL und Authentifizierung. Mit dieser Anleitung dauert das Setup auf einem frischen VPS zwischen 45 und 90 Minuten.</p>
     </div>
   </div>
 </main>
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
