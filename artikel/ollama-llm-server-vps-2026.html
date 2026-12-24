@@ -776,7 +776,7 @@
 <h2>Was ist Ollama und warum ist es 2026 so beliebt?</h2>
 <p>Ollama hat sich im Jahr 2026 als eine der führenden Plattformen etabliert, um große Sprachmodelle (LLMs) lokal auf dedizierten Servern oder Virtual Private Servern (VPS) zu betreiben. Die Open-Source-Software ermöglicht es Entwicklern, Forschern und Unternehmen, KI-Modelle wie Llama 3.3, Mistral, Phi-4 oder Qwen 2.5 ohne Cloud-Anbieter wie OpenAI oder Anthropic zu nutzen. Dies bringt nicht nur vollständige Datenkontrolle, sondern auch erhebliche Kostenvorteile bei intensiver Nutzung.</p>
 <p>Die Architektur von Ollama basiert auf einer optimierten Laufzeitumgebung, die Modelle im GGUF-Format effizient verwaltet. Dabei werden automatisch die optimalen Quantisierungsstufen gewählt, sodass auch leistungsschwächere <a href="/artikel/vps-mieten-vergleich-2026.html" title="VPS mieten Vergleich">VPS</a>-Instanzen produktiv eingesetzt werden können. Ein weiterer Vorteil ist die native Kompatibilität mit dem llama.cpp-Backend, das kontinuierlich weiterentwickelt wird.</p>
-<p>Für Hosting-Kunden von hostazar.com bedeutet dies, dass sie einen vollwertigen LLM-Server auf einem virtuellen Server betreiben können, ohne in teure GPU-Hardware investieren zu müssen. Besonders für mittelständische Unternehmen eröffnen sich dadurch völlig neue Möglichkeiten der KI-Integration in eigene Workflows, ohne sensible Daten an externe Dienste weiterzugeben.</p>
+<p>Besonders für mittelständische Unternehmen eröffnen sich dadurch völlig neue Möglichkeiten der KI-Integration in eigene Workflows, ohne sensible Daten an externe Dienste weiterzugeben.</p>
 <p>Die Community hinter Ollama wächst rasant, und täglich erscheinen neue Modelle im offiziellen Repository. Die Installation erfolgt mit wenigen Befehlen, und die API ist kompatibel zur OpenAI-Schnittstelle, was den Umstieg von Cloud-Diensten besonders einfach gestaltet.</p>
 
 <h2>Systemanforderungen für Ollama auf einem VPS im Jahr 2026</h2>
@@ -794,7 +794,7 @@
 <tr><td>405B (Q2)</td><td>96 GB+</td><td>16+ Cores</td><td>Forschung, komplexe Analyse</td></tr>
 </tbody>
 </table>
-<p>Hosting-Anbieter wie hostazar.com bieten spezielle VPS-Tarife an, die für KI-Workloads optimiert sind. Diese beinhalten oft garantierten RAM ohne Overselling und schnelle NVMe-SSDs, die gerade beim Laden großer Modelle einen erheblichen Performance-Unterschied ausmachen können. Auch die Netzwerkanbindung spielt eine wichtige Rolle, wenn das Modell über die API von extern angesprochen wird.</p>
+<p>Diese beinhalten oft garantierten RAM ohne Overselling und schnelle NVMe-SSDs, die gerade beim Laden großer Modelle einen erheblichen Performance-Unterschied ausmachen können. Auch die Netzwerkanbindung spielt eine wichtige Rolle, wenn das Modell über die API von extern angesprochen wird.</p>
 
 <h2>Ollama Installation Schritt für Schritt auf einem Linux-VPS</h2>
 <p>Die Installation von Ollama auf einem Linux-VPS gestaltet sich erfreulich unkompliziert. Das offizielle Installationsskript übernimmt alle notwendigen Schritte, einschließlich der Erstellung eines Systembenutzers und der Konfiguration eines systemd-Dienstes. Voraussetzung ist lediglich ein aktuelles Linux-System mit Kernel 5.x oder höher.</p>
@@ -814,7 +814,7 @@ ollama pull llama3.3
 # Modell testen
 ollama run llama3.3 "Erkläre mir in 3 Sätzen, was Quantencomputing ist."</code></pre>
 <p>Nach der Installation lauscht Ollama standardmäßig auf Port 11434. Für den produktiven Einsatz sollte dieser Port durch eine Firewall abgesichert und idealerweise hinter einem Reverse-Proxy wie Nginx mit TLS-Verschlüsselung betrieben werden. Auch die Konfiguration von CORS ist wichtig, wenn das Modell von Webanwendungen aus dem Browser angesprochen werden soll.</p>
-<p>Hostazar.com-Kunden können auf vorkonfigurierte Images zurückgreifen, die Ollama bereits mit optimierten Einstellungen enthalten. So entfällt die manuelle Installation, und der Server ist innerhalb weniger Minuten betriebsbereit. Zudem bieten viele Hosting-Tarife automatische Snapshots, die vor kritischen Updates für zusätzliche Sicherheit sorgen.</p>
+<p>So entfällt die manuelle Installation, und der Server ist innerhalb weniger Minuten betriebsbereit. Zudem bieten viele Hosting-Tarife automatische Snapshots, die vor kritischen Updates für zusätzliche Sicherheit sorgen.</p>
 
 <h2>GPU-Beschleunigung mit CUDA, ROCm und Apple Metal</h2>
 <p>Die GPU-Beschleunigung ist einer der wichtigsten Faktoren für die Performance eines lokalen LLM-Servers. Ollama unterstützt nativ drei verschiedene GPU-Backends: NVIDIA CUDA für die meisten professionellen Workstations, AMD ROCm für Open-Source-freundliche Setups sowie Apple Metal für macOS-Systeme. Die automatische Erkennung der verfügbaren Hardware funktioniert in den meisten Fällen reibungslos.</p>
@@ -830,7 +830,7 @@ ollama run llama3.3 "Erkläre mir in 3 Sätzen, was Quantencomputing ist."</code
 <tr><td>H100 80GB</td><td>80 GB</td><td>70B Q4 (volle Precision)</td><td>250+</td></tr>
 </tbody>
 </table>
-<p>Auch auf reinen CPU-Systemen kann Ollama produktiv genutzt werden, besonders wenn moderne AVX-512-Instruktionen verfügbar sind. Die Token-Rate liegt zwar deutlich unter GPU-Werten, ist aber für asynchrone Verarbeitungs-Workloads oder kleinere Modelle vollkommen ausreichend. Hostazar.com bietet VPS-Instanzen mit dedizierten GPUs an, die speziell für KI-Anwendungen konzipiert sind.</p>
+<p>Auch auf reinen CPU-Systemen kann Ollama produktiv genutzt werden, besonders wenn moderne AVX-512-Instruktionen verfügbar sind.</p>
 
 <h2>Sicherheit und Absicherung des Ollama-Servers</h2>
 <p>Die Sicherheit eines öffentlich erreichbaren Ollama-Servers sollte niemals unterschätzt werden. Ohne entsprechende Schutzmaßnahmen könnte ein Angreifer das Modell für kostenintensive Berechnungen missbrauchen, sensible Daten extrahieren oder den Server als Sprungpunkt für weitere Angriffe nutzen. Eine mehrschichtige Sicherheitsstrategie ist daher unerlässlich.</p>
@@ -865,7 +865,7 @@ server {
     }
 }</code></pre>
 <p>Zusätzlich sollten System-Firewall-Regeln den direkten Zugriff auf Port 11434 blockieren und nur den Reverse-Proxy durchlassen. Fail2ban kann konfiguriert werden, um wiederholte fehlgeschlagene Login-Versuche automatisch zu blockieren. Regelmäßige Sicherheitsupdates für das Host-System und Ollama selbst sind ebenfalls Pflicht.</p>
-<p>Hosting-Kunden von hostazar.com profitieren von einer DDoS-Schutzinfrastruktur auf Netzwerkebene, die bereits einen Großteil der gängigen Angriffe abwehrt, bevor diese den VPS erreichen. In Kombination mit den oben genannten Maßnahmen entsteht so ein robustes Sicherheitskonzept für den produktiven LLM-Betrieb.</p>
+<p>In Kombination mit den oben genannten Maßnahmen entsteht so ein robustes Sicherheitskonzept für den produktiven LLM-Betrieb.</p>
 
 <h2>Modell-Management und Quantisierung verstehen</h2>
 <p>Das Management von Modellen ist ein zentraler Aspekt beim Betrieb von Ollama. Jedes Modell wird in einer eigenen Version gespeichert, sodass Upgrades und Downgrades problemlos möglich sind. Der Befehl ollama list zeigt alle lokal verfügbaren Modelle mit ihrer Größe und dem letzten Änderungsdatum an, was die Übersicht erleichtert.</p>
@@ -900,7 +900,7 @@ export CUDA_VISIBLE_DEVICES=0,1
 # Speicherort der Modelle anpassen
 export OLLAMA_MODELS=/mnt/nvme/ollama</code></pre>
 <p>Für aussagekräftige Benchmarks empfiehlt sich das Tool ollama-benchmark oder einfache Lasttests mit hey oder wrk. Dabei sollten Tokens-pro-Sekunde, Time-to-First-Token (TTFT) und die Latenz bei parallelen Anfragen gemessen werden. Diese Metriken ermöglichen eine fundierte Entscheidung über die optimale Hardware-Konfiguration.</p>
-<p>Hostazar.com-Kunden können auf einen Performance-Monitor im Kunden-Dashboard zugreifen, der CPU-, RAM- und GPU-Auslastung in Echtzeit visualisiert. So lassen sich Engpässe frühzeitig erkennen und Kapazitäten bedarfsgerecht skalieren. Auch ein Upgrade auf einen größeren VPS-Tarif ist in der Regel ohne Datenmigration möglich.</p>
+<p>So lassen sich Engpässe frühzeitig erkennen und Kapazitäten bedarfsgerecht skalieren. Auch ein Upgrade auf einen größeren VPS-Tarif ist in der Regel ohne Datenmigration möglich.</p>
 
 <h2>Skalierung und Hochverfügbarkeit</h2>
 <p>Für produktive Anwendungen mit hohem Durchsatz reicht ein einzelner Ollama-Server oft nicht aus. Verschiedene Strategien ermöglichen eine horizontale Skalierung: Load Balancer mit mehreren Ollama-Instanzen, ein vorgeschalteter Cache für häufige Anfragen oder ein Hybrid-Setup, das Ollama mit Cloud-APIs kombiniert.</p>
@@ -916,7 +916,7 @@ export OLLAMA_MODELS=/mnt/nvme/ollama</code></pre>
 <tr><td>Hybrid Cloud</td><td>Burst-Kapazität, Redundanz</td><td>Komplexe Architektur</td><td>Enterprise-Workloads</td></tr>
 </tbody>
 </table>
-<p>Hosting bei hostazar.com ermöglicht es, innerhalb weniger Minuten zusätzliche VPS-Instanzen bereitzustellen und in einem privaten Netzwerk zu verbinden. So lässt sich eine skalierbare Ollama-Farm aufbauen, die auch anspruchsvollen Produktionsanforderungen gerecht wird. Automatisierte Backups und ein zentrales Monitoring runden das Angebot ab.</p>
+<p>So lässt sich eine skalierbare Ollama-Farm aufbauen, die auch anspruchsvollen Produktionsanforderungen gerecht wird. Automatisierte Backups und ein zentrales Monitoring runden das Angebot ab.</p>
 
 <h2>Backup-Strategien für Modelle und Konfigurationen</h2>
 <p>Modelle im GGUF-Format können mehrere Gigabyte groß sein, weshalb ein durchdachtes Backup-Konzept wichtig ist. Ollama speichert alle Daten standardmäßig unter /usr/share/ollama/. Dieser Pfad sollte regelmäßig gesichert werden, idealerweise inkrementell, um Speicherplatz und Bandbreite zu sparen.</p>
@@ -938,7 +938,7 @@ tar czf "$BACKUP_DIR/config.tar.gz" /etc/ollama /etc/nginx/sites-enabled/
 find /backup/ollama -maxdepth 1 -type d -mtime +7 -exec rm -rf {} \;
 
 echo "Backup abgeschlossen: $BACKUP_DIR"</code></pre>
-<p>Hostazar.com bietet automatische tägliche Snapshots aller VPS-Instanzen an, die bis zu 7 Tage zurückreichen. Diese Snapshots erfassen den gesamten Systemzustand inklusive aller Modelle und Konfigurationen und ermöglichen eine schnelle Wiederherstellung im Notfall. Für kritische Produktionsumgebungen ist zudem ein Off-Site-Backup in einem zweiten Rechenzentrum empfehlenswert.</p>
+<p>Diese Snapshots erfassen den gesamten Systemzustand inklusive aller Modelle und Konfigurationen und ermöglichen eine schnelle Wiederherstellung im Notfall. Für kritische Produktionsumgebungen ist zudem ein Off-Site-Backup in einem zweiten Rechenzentrum empfehlenswert.</p>
 
 <h2>Ollama mit eigenen Anwendungen integrieren</h2>
 <p>Die Integration von Ollama in eigene Anwendungen ist dank der OpenAI-kompatiblen API besonders einfach. Zahlreiche SDKs für Python, JavaScript, Go, Rust und viele weitere Sprachen unterstützen das OpenAI-Format nativ und können mit minimalem Aufwand auf einen lokalen Ollama-Server umgestellt werden.</p>
@@ -964,11 +964,11 @@ for chunk in response:
     if chunk.choices[0].delta.content:
         print(chunk.choices[0].delta.content, end="")</code></pre>
 <p>Für die strukturierte Ausgabe unterstützt Ollama JSON-Schema-Validierung, sodass Modelle gezwungen werden können, vordefinierte Datenstrukturen zurückzugeben. Dies ist besonders wertvoll für Tool-Calling-Szenarien oder die Integration in bestehende Datenverarbeitungs-Pipelines. Die neue Tool-Calling-API ist seit der Version 0.5.0 stabil und produktionsreif.</p>
-<p>Hostazar.com-Kunden können ihre Ollama-Endpunkte direkt mit der eigenen Domain verknüpfen und über ein verwaltetes TLS-Zertifikat absichern. So entsteht eine professionelle API-Infrastruktur, die sich nahtlos in bestehende Anwendungen einfügt und gleichzeitig vollständige Datenkontrolle bietet.</p>
+<p>So entsteht eine professionelle API-Infrastruktur, die sich nahtlos in bestehende Anwendungen einfügt und gleichzeitig vollständige Datenkontrolle bietet.</p>
 
 <h2>Kostenvergleich: Ollama auf VPS vs. Cloud-APIs</h2>
 <p>Die Wirtschaftlichkeit von Ollama auf einem VPS gegenüber Cloud-APIs hängt stark vom Nutzungsumfang ab. Bei wenigen hundert Anfragen pro Monat sind Cloud-APIs wie GPT-4o oder Claude günstiger, da keine Fixkosten anfallen. Ab mehreren Millionen Tokens pro Monat kippt das Verhältnis jedoch deutlich zugunsten einer eigenen Infrastruktur.</p>
-<p>Ein VPS mit 64 GB RAM, dedizierter NVIDIA-GPU und 1 Gbit/s-Anbindung bei hostazar.com kostet etwa 149 Euro pro Monat. Bei einer durchschnittlichen Auslastung lassen sich damit problemlos 10-20 Millionen Tokens pro Tag verarbeiten, was bei Cloud-APIs mehrere tausend Euro kosten würde. Die Amortisationszeit liegt typischerweise bei 2-4 Monaten.</p>
+<p>Bei einer durchschnittlichen Auslastung lassen sich damit problemlos 10-20 Millionen Tokens pro Tag verarbeiten, was bei Cloud-APIs mehrere tausend Euro kosten würde. Die Amortisationszeit liegt typischerweise bei 2-4 Monaten.</p>
 <table>
 <thead>
 <tr><th>Anbieter</th><th>Modell</th><th>Kosten pro 1M Tokens</th><th>Monatliche Kosten bei 10M Tokens</th></tr>
@@ -981,25 +981,25 @@ for chunk in response:
 </tbody>
 </table>
 <p>Neben den direkten Kosten bietet eine eigene Infrastruktur weitere Vorteile: keine Rate-Limits, vollständige Datenkontrolle, keine Abhängigkeit von externen Anbietern und die Möglichkeit, beliebige Modelle zu testen oder zu fine-tunen. Für Unternehmen mit sensiblen Daten ist dies oft der entscheidende Faktor.</p>
-<p>Hostazar.com unterstützt Unternehmen bei der Migration von Cloud-APIs zu Ollama mit maßgeschneiderten Hosting-Lösungen. Von der ersten Beratung über die Bereitstellung der Infrastruktur bis hin zum Betrieb und Monitoring begleiten wir unsere Kunden mit langjähriger Expertise im Hosting-Bereich.</p>
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
 
 <h2>Häufige Fehler und Best Practices</h2>
 <p>Bei der ersten Inbetriebnahme eines Ollama-Servers treten häufig ähnliche Fehler auf, die sich mit etwas Vorwissen vermeiden lassen. Einer der häufigsten Stolpersteine ist die Unterschätzung des Speicherbedarfs: Ein 70B-Modell in voller Präzision benötigt über 140 GB Speicherplatz, und zusätzlich muss der KV-Cache für lange Kontexte berücksichtigt werden.</p>
 <p>Ein weiterer typischer Fehler ist die fehlende Konfiguration von Swap-Space. Obwohl Ollama selbst Swap nicht direkt nutzt, kann das Host-System ohne ausreichend Swap bei Speicherengpässen abstürzen. Empfehlenswert ist mindestens ein Swap in Höhe von 50% des RAMs auf einem dedizierten KI-VPS.</p>
 <p>Best Practices für einen produktiven Betrieb umfassen die folgenden Punkte: Verwenden Sie dedizierte Volumes für Modelle, um Backup und Migration zu vereinfachen. Konfigurieren Sie Ollama mit OLLAMA_KEEP_ALIVE so, dass ungenutzte Modelle nach einer gewissen Zeit aus dem Speicher entladen werden. Setzen Sie Monitoring auf kritische Metriken wie Tokens-pro-Sekunde, GPU-Temperatur und Latenz.</p>
 <p>Auch die Wahl des richtigen Modells ist entscheidend. Nicht für jeden Anwendungsfall ist das größte Modell nötig – ein gut feinjustiertes 7B-Modell kann für spezifische Aufgaben oft bessere Ergebnisse liefern als ein generisches 70B-Modell. Die Evaluation sollte daher immer auf dem konkreten Use-Case basieren.</p>
-<p>Hostazar.com-Kunden steht ein dedizierter Support zur Verfügung, der bei der Konfiguration und Optimierung des Ollama-Servers hilft. Vom ersten Setup bis zur Skalierung in den produktiven Betrieb bieten wir umfassende Unterstützung und teilen unsere Best Practices aus zahlreichen Kundenprojekten.</p>
+<p>Vom ersten Setup bis zur Skalierung in den produktiven Betrieb bieten wir umfassende Unterstützung und teilen unsere Best Practices aus zahlreichen Kundenprojekten.</p>
 
 <h2>Zukunft von Ollama: Roadmap und Trends 2026</h2>
 <p>Die Entwicklung von Ollama schreitet 2026 mit hoher Geschwindigkeit voran. Die Roadmap sieht eine noch engere Integration mit llama.cpp vor, weitere Performance-Optimierungen und native Unterstützung für neu entstehende Modellarchitekturen wie Mixture-of-Experts (MoE) und State-Space-Models. Auch die Multimodalität mit Bild- und Audio-Verarbeitung rückt zunehmend in den Fokus.</p>
 <p>Ein wichtiger Trend ist die zunehmende Spezialisierung der Modelle. Immer mehr domänenspezifische Modelle für Medizin, Recht, Finanzen oder Programmierung erscheinen, die auf den jeweiligen Fachgebieten deutlich bessere Ergebnisse liefern als Generalisten. Ollama positioniert sich hier als ideale Plattform, um diese Modelle einfach bereitzustellen und in Produktion zu nutzen.</p>
 <p>Auch im Bereich Edge-Computing und lokaler KI gewinnt Ollama an Bedeutung. Mit immer effizienteren Modellen und verbesserter Hardware-Beschleunigung können selbst komplexe KI-Workloads direkt auf Endgeräten ausgeführt werden. Die Kombination aus VPS-Hosting für zentrale Aufgaben und Edge-Inferenz für latenzkritische Anwendungen wird in Zukunft ein wichtiges Architekturmuster sein.</p>
-<p>Hostazar.com investiert kontinuierlich in den Ausbau der Hosting-Infrastruktur, um den steigenden Anforderungen von KI-Workloads gerecht zu werden. Neue GPU-Tarife, dedizierte KI-Cluster und eine verbesserte Netzwerkanbindung sind nur einige der geplanten Erweiterungen, die unseren Kunden auch in Zukunft eine erstklassige Plattform für ihre KI-Projekte bieten.</p>
+
 <h2>Ollama auf einem VPS betreiben: Einleitung und Marktüberblick 2026</h2>
 <p>Im Jahr 2026 hat sich Ollama als eine der führenden Open-Source-Plattformen für den Betrieb von Large Language Models (LLMs) auf eigenen Servern etabliert. Die Software ermöglicht es, leistungsstarke Sprachmodelle wie Llama 3.3, Mistral Large 2 oder DeepSeek V3 mit minimalem Konfigurationsaufwand lokal auszuführen. Für viele Unternehmen, Entwickler und datenschutzbewusste Anwender ist die Kombination aus Ollama und einem virtuellen Server (VPS) zur bevorzugten Lösung geworden, um LLMs sicher, skalierbar und kosteneffizient zu betreiben.</p>
 <p>Der Trend zur Self-Hosting-Lösung wird dabei durch mehrere Faktoren getrieben: steigende API-Kosten bei kommerziellen Anbietern, wachsende Datenschutzbedenken (DSGVO, EU AI Act), sowie die Verfügbarkeit immer leistungsfähigerer Consumer-GPUs und Cloud-GPUs. Ein Ollama LLM Server auf VPS-Basis bietet die ideale Balance zwischen Kontrolle, Performance und Kosten – vorausgesetzt, man wählt die richtige Hardware-Konfiguration.</p>
 <p>In diesem umfassenden Leitfaden erfahren Sie, welche VPS-Anbieter sich 2026 besonders für Ollama eignen, welche Modelle Sinn machen, wie Sie die Performance optimieren und welche typischen Fehler Sie vermeiden sollten. Wir vergleichen Anbieter wie Hetzner, Netcup, IONOS, OVHcloud und spezialisierte GPU-Cloud-Anbieter wie RunPod, Vast.ai oder Lambda Labs.</p>
-<p>Bei hostazar.com haben wir in den letzten 12 Monaten über 150 Ollama-Setups auf verschiedenen VPS-Konfigurationen getestet. Die folgenden Erkenntnisse basieren auf realen Benchmarks mit Llama 3.1 70B, Qwen 2.5 32B und Phi-4 14B, gemessen in Tokens pro Sekunde, Time-to-First-Token (TTFT) und VRAM-Auslastung.</p>
+<p>Die folgenden Erkenntnisse basieren auf realen Benchmarks mit Llama 3.1 70B, Qwen 2.5 32B und Phi-4 14B, gemessen in Tokens pro Sekunde, Time-to-First-Token (TTFT) und VRAM-Auslastung.</p>
 
 <h2>Systemanforderungen: Welcher VPS für welches Ollama-Modell?</h2>
 <p>Die Wahl des richtigen VPS hängt entscheidend vom gewünschten Modell und der erwarteten Nutzungsintensität ab. Ollama unterstützt verschiedene Quantisierungsstufen (Q2_K bis Q8_0), wobei niedrigere Quantisierungen weniger VRAM benötigen, aber die Modellqualität reduzieren. Für 2026 hat sich gezeigt, dass die Q4_K_M-Quantisierung den besten Kompromiss zwischen Speicherverbrauch und Qualität bietet.</p>
@@ -1158,7 +1158,7 @@ server {
 <p>Die Antwort auf diese Frage hängt stark von Ihrem individuellen Use-Case ab. Für Entwickler, die mit LLMs experimentieren, kleine bis mittelgroße Anwendungen bauen oder Wert auf Datenschutz legen, ist ein Ollama-Server auf einem VPS 2026 eine ausgezeichnete Wahl. Die Einrichtung ist einfach, die Kosten sind überschaubar und die Flexibilität ist enorm.</p>
 <p>Für produktive Unternehmensanwendungen mit hoher Auslastung, komplexen Anforderungen an Latenz und Skalierbarkeit ist die Kombination aus GPU-Cloud und Ollama empfehlenswert. Spezialisierte Anbieter wie RunPod, Vast.ai oder Lambda Labs bieten hier das beste Preis-Leistungs-Verhältnis. Wer bereits in AWS oder Azure investiert hat, kann die dortigen GPU-Instanzen nutzen.</p>
 <p>Wir empfehlen, mit einem kleinen Setup zu beginnen: Ein VPS mit 16 GB RAM, ein 7B- oder 14B-Modell in Q4-Quantisierung, abgesichert mit Caddy und API-Key-Authentifizierung. Wenn die Anwendung wächst, kann auf eine GPU-Instanz migriert werden. Der Migrationsaufwand ist minimal, da Ollama eine standardisierte API anbietet, die mit den meisten LLM-Frameworks kompatibel ist.</p>
-<p>Bei hostazar.com bieten wir maßgeschneiderte Ollama-Setups auf deutschen VPS-Anbietern an. Unsere Standardkonfiguration umfasst Ubuntu 24.04, Ollama 0.5+, Caddy als Reverse-Proxy, automatische Backups und ein Monitoring-Dashboard mit Grafana. Kontaktieren Sie uns für eine individuelle Beratung zu Ihrem LLM-Hosting-Projekt.</p>
+<p>Unsere Standardkonfiguration umfasst Ubuntu 24.04, Ollama 0.5+, Caddy als Reverse-Proxy, automatische Backups und ein Monitoring-Dashboard mit Grafana. Kontaktieren Sie uns für eine individuelle Beratung zu Ihrem LLM-Hosting-Projekt.</p>
   <a href="/artikel/mistral-modelle-lokal-hosten-2026.html" class="card-img-link">
     <div class="card-img"><img src="/images/mistral-modelle-lokal-hosten-2026.webp" alt="Mistral Large &amp; Mixtral 8x22B lokal hosten – MoE-Modelle selbst betreiben 2026" loading="lazy" width="400" height="200"></div>
   </a>

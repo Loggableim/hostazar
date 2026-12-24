@@ -710,7 +710,7 @@
 
 <p>Im Vergleich zu einem lokal auf dem Gaming-PC mitlaufenden Server bietet die dedizierte Variante entscheidende Vorteile: Der Host-Rechner bleibt frei für andere Aufgaben, die Uptime liegt bei 99,9 %, sofern ein professioneller Anbieter gewählt wird, und die Konfiguration lässt sich vollständig über Textdateien automatisieren. Gerade bei größeren Tribes mit 20 bis 50 Spielern wird eine konstante Tickrate von 30 Hz nur durch dedizierte Hardware erreicht.</p>
 
-<p>Die <strong>Anschaffungskosten</strong> sind dabei deutlich geringer als viele vermuten. Ein leistungsfähiger Root-Server mit 16 GB RAM, modernem Ryzen- oder Intel-Prozessor und 500 GB SSD-NVMe ist 2026 bereits ab <strong>19,90 € pro Monat</strong> zu haben. Auf hostazar.com findest du vorkonfigurierte Pakete, die speziell auf die Anforderungen von Survival-Games wie Soulmask zugeschnitten sind.</p>
+<p>Die Anschaffungskosten sind dabei deutlich geringer als viele vermuten. Ein leistungsfähiger Root-Server mit 16 GB RAM, modernem Ryzen- oder Intel-Prozessor und 500 GB SSD-NVMe ist 2026 bereits ab 19,90 € pro Monat zu haben.</p>
 
 <p>Ein weiterer Pluspunkt: Du behältst die volle Datenhoheit. Charakterfortschritte, Bauwerke, Stammesdaten und Modifikationen werden lokal auf deinem Server gespeichert – kein Anbieter kann dein Projekt ohne Zustimmung löschen oder einschränken. Das ist insbesondere für langfristig angelegte Community-Projekte essenziell.</p>
 
@@ -789,7 +789,7 @@
       <td>Preis-Leistung-Sieger</td>
     </tr>
     <tr>
-      <td>Game-Server-Hoster (hostazar.com)</td>
+      <td>Game-Server-Hoster (Managed-Anbieter)</td>
       <td>29–89 €</td>
       <td>★★★★★</td>
       <td>★★★★★</td>
@@ -812,7 +812,7 @@
   </tbody>
 </table>
 
-<p>Auf <strong>hostazar.com</strong> findest du dedizierte Server mit vorinstalliertem Linux-Image (Ubuntu 22.04 LTS oder Debian 12), bei denen SteamCMD und alle Abhängigkeiten bereits eingerichtet sind. Der Vorteil: Du musst keine 30 Minuten Installationszeit einplanen, sondern kannst direkt mit der Serverkonfiguration loslegen.</p>
+<p>Der Vorteil: Du musst keine 30 Minuten Installationszeit einplanen, sondern kannst direkt mit der Serverkonfiguration loslegen.</p>
 
 <p>Bei <strong>Hetzner</strong> bekommst du zum Beispiel den <em>AX41-NVMe</em> für rund 44 €/Monat mit Ryzen 5 3600, 64 GB DDR4 ECC, 2 × 512 GB NVMe und 1 Gbit/s Anbindung – ein extrem starkes Angebot für bis zu 40 Spieler. Die Einrichtung erfordert allerdings mehr Eigeninitiative.</p>
 
@@ -908,7 +908,7 @@ sudo ufw status verbose</code></pre>
 
 <p>Solltest du mehrere Soulmask-Instanzen auf demselben Server betreiben, addiere pro Instanz <strong>+10</strong> zum Basis-Port. Server 2 läuft also auf 7787/27125, Server 3 auf 7797/27235 usw. Das schliesst Port-Kollisionen zuverlässig aus.</p>
 
-<p>Auf hostazar.com-Servern ist die Firewall bereits vorkonfiguriert, und Traffic-Filter auf OSI-Layer-3/4 blockieren DDoS-Attacken automatisch bis 480 Gbit/s. Wer bei Hetzner oder OVH hostet, sollte unbedingt die kostenlosen DDoS-Protection-Dienste aktivieren oder einen externen Anbieter wie <strong>Path.net</strong> oder <strong>Cloudflare Spectrum</strong> vorschalten.</p>
+<p>Wer bei Hetzner oder OVH hostet, sollte unbedingt die kostenlosen DDoS-Protection-Dienste aktivieren oder einen externen Anbieter wie Path.net oder Cloudflare Spectrum vorschalten.</p>
 
 <p>Für die korrekte Bandbreiten-Berechnung gilt: Pro aktiver Spieler rechnet man etwa <strong>50–80 kbit/s Upstream</strong>. Bei 30 Spielern liegt der Bedarf also bei rund 2,5 Mbit/s – das meiste schluckt die initiale Welten-Synchronisation beim Connect, danach sind 1,5 Mbit/s realistisch.</p>
 
@@ -926,7 +926,7 @@ bDisableDynamicShadowsOnServer=True</code></pre>
 
 <p><strong>3. Regelmäßige Neustarts:</strong> Plane tägliche Restarts ein. Soulmask hat einen bekannten Memory-Leak in der Pathfinding-Routine, der sich erst nach 18–24 Stunden deutlich zeigt. Ein Cronjob um 05:00 Uhr morgens mit 5-minütigem Save, Restart und Warm-up hält den RAM-Verbrauch dauerhaft unter 24 GB.</p>
 
-<p>Monitoring ist Pflicht: Installiere <strong>netdata</strong> oder <strong>Prometheus + Grafana</strong> für Echtzeit-Visualisierung von CPU, RAM, Disk-IO und aktiven Spielern. Auf hostazar.com ist das Monitoring-Dashboard standardmäßig inklusive.</p>
+<p>Monitoring ist Pflicht: Installiere netdata oder Prometheus + Grafana für Echtzeit-Visualisierung von CPU, RAM, Disk-IO und aktiven Spielern.</p>
 
 <h2>Mods und Workshop-Integration</h2>
 
@@ -1042,7 +1042,7 @@ systemctl restart soulmask</code></pre>
 
 <p><strong>Problem: World-Reset nach Server-Crash.</strong><br>Lösung: Stelle sicher, dass der Server <em>graceful</em> heruntergefahren wird. In Linux via <code>systemctl stop soulmask</code> mit Timeout von 60 Sekunden, damit der laufende Save-Cycle abschliessen kann. Hard-Kills via <code>kill -9</code> führen fast immer zu korrupten Welten.</p>
 
-<p>Auf <strong>hostazar.com</strong> bieten wir 24/7-Support speziell für Soulmask-Server. Wenn du einen Managed-Server buchst, kümmert sich unser Team um Installation, Updates, Backups und Troubleshooting – du konzentrierst dich komplett auf deine Community.</p>
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
     </div>
   </div>
 </main>
