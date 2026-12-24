@@ -790,7 +790,7 @@
 </table>
 <p>Jenkins selbst ist eine Java-Anwendung und benötigt daher eine aktuelle JDK-Installation. OpenJDK 17 oder 21 sind 2026 die empfohlenen Versionen, da sie Performance-Verbesserungen und Long-Term-Support bieten. Ältere Java-Versionen werden von aktuellen Jenkins-Versionen nicht mehr unterstützt.</p>
 <p>Der Speicherbedarf wächst mit der Anzahl der gespeicherten Build-Historien. Standardmäßig behält Jenkins alle Builds und Artefakte dauerhaft, was bei aktiven Projekten schnell mehrere hundert Gigabyte ergeben kann. Eine sinnvolle Archivierungsstrategie – etwa das automatische Löschen von Builds älter als 30 Tage – entlastet das Dateisystem und hält die Backup-Zeiten kurz.</p>
-<p>Für die Netzwerkanbindung empfiehlt sich mindestens 1 Gbit/s, da Jenkins beim Klonen von Repositories, beim Hoch- und Herunterladen von Artefakten und bei der Kommunikation mit Cloud-Diensten teils erhebliche Datenmengen bewegt. Hostazars Jenkins CI CD Pipeline VPS-Tarife bieten durchgängig 1-Gbit/s-Anbindung und unbegrenzten Traffic.</p>
+<p>Für die Netzwerkanbindung empfiehlt sich mindestens 1 Gbit/s, da Jenkins beim Klonen von Repositories, beim Hoch- und Herunterladen von Artefakten und bei der Kommunikation mit Cloud-Diensten teils erhebliche Datenmengen bewegt.</p>
 
 <h2>Installation von Jenkins auf einem Linux-VPS</h2>
 <p>Die Installation von Jenkins auf einem frischen Linux-VPS ist in wenigen Schritten erledigt. Als Grundlage dient ein Ubuntu 24.04 LTS, das auf 95 % aller Jenkins-Server-Deployments weltweit zum Einsatz kommt. Im Folgenden wird die manuelle Installation Schritt für Schritt erläutert.</p>
@@ -873,13 +873,13 @@ remoteFs: '/home/jenkins/agent'</code></pre>
     }
   }
 }</code></pre>
-<p>Dieses Setup ermöglicht es, Builds in unterschiedlichen Umgebungen auszuführen – etwa Node 18 für Legacy-Projekte und Node 20 für aktuelle Anwendungen – ohne mehrere dedizierte Agent-VMs vorzuhalten. Hostazars Jenkins CI CD Pipeline VPS-Tarife bieten ausreichend CPU- und RAM-Ressourcen, um 5 bis 10 parallele Docker-Agents zu betreiben.</p>
+<p>Dieses Setup ermöglicht es, Builds in unterschiedlichen Umgebungen auszuführen – etwa Node 18 für Legacy-Projekte und Node 20 für aktuelle Anwendungen – ohne mehrere dedizierte Agent-VMs vorzuhalten.</p>
 
 <h2>Security: Jenkins absichern in 2026</h2>
 <p>Die Sicherheit eines Jenkins-Servers ist ein kritischer Aspekt, da er Zugriff auf Quellcode, Build-Artefakte und oft auch auf Production-Systeme hat. Ein kompromittierter Jenkins-Server kann als Sprungbrett für Angriffe auf die gesamte Infrastruktur missbraucht werden. Daher sind mehrschichtige Sicherheitsmaßnahmen unerlässlich.</p>
 <p>Erstens sollte Jenkins niemals ohne Authentifizierung betrieben werden. Die Standardkonfiguration aktiviert zwar eine lokale Benutzerdatenbank, in Produktionsumgebungen sollte jedoch eine Integration mit LDAP, Active Directory oder SAML-SSO erfolgen. Dies ermöglicht eine zentrale Benutzerverwaltung und erleichtert das Onboarding neuer Mitarbeiter.</p>
 <p>Zweitens empfiehlt sich die Aktivierung der rollenbasierten Zugriffskontrolle (Role-Based Access Control) über das Plugin "Role-based Authorization Strategy". Mit RBAC lassen sich granular Berechtigungen vergeben, sodass ein Entwickler nur Zugriff auf seine eigenen Jobs hat, während ein Release-Manager Deployments auslösen darf.</p>
-<p>Drittens ist die Netzwerkisolation entscheidend. Jenkins sollte niemals direkt aus dem Internet erreichbar sein, sondern hinter einem Reverse Proxy (z. B. Nginx) mit TLS-Termination und idealerweise einem VPN oder einer IP-Whitelist betrieben werden. Hostazars Jenkins-VPS-Tarife beinhalten eine private Netzwerkschnittstelle, mit der Jenkins in einem isolierten Subnetz betrieben werden kann.</p>
+<p>Drittens ist die Netzwerkisolation entscheidend. Jenkins sollte niemals direkt aus dem Internet erreichbar sein, sondern hinter einem Reverse Proxy (z. B. Nginx) mit TLS-Termination und idealerweise einem VPN oder einer IP-Whitelist betrieben werden.</p>
 <p>Viertens sollten regelmäßige Audits der installierten Plugins durchgeführt werden. Veraltete Plugins sind eine häufige Angriffsquelle. Jenkins bietet einen integrierten "Plugin
 <h2>Jenkins CI/CD Pipeline auf einem VPS einrichten: Der komplette Leitfaden 2026</h2>
 <p>Jenkins zählt seit über einem Jahrzehnt zu den populärsten Open-Source-Automatisierungslösungen weltweit und ist auch im Jahr 2026 aus vielen DevOps-Workflows nicht wegzudenken. Die Software ermöglicht es, Build-, Test- und Deployment-Prozesse vollständig zu automatisieren und sorgt so für reproduzierbare Auslieferungszyklen. Wer seine Pipeline unabhängig von Drittanbietern betreiben möchte, findet in einem eigenen Virtual Private Server (VPS) die ideale Grundlage. Hier behältst du jederzeit die volle Kontrolle über Ressourcen, Daten und Konfiguration.</p>
@@ -1076,6 +1076,7 @@ sudo apt install -y jenkins</code></pre>
   </div>
 
 
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">

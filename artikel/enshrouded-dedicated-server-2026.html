@@ -707,7 +707,7 @@
 <h2>Enshrouded Dedicated Server 2026 – Überblick & Vorteile</h2>
 <p>Enshrouded ist ein Survival-Crafting-Spiel des Frankfurter Studios Keen Games, das seit dem Early-Access-Start im Januar 2024 eine wachsende Community auf Steam aufweist – mit über 2 Millionen verkauften Einheiten bis Ende 2025. Wer mit Freunden oder einer größeren Community dauerhaft spielen will, stößt mit dem klassischen Peer-to-Peer-Modus schnell an Grenzen: schlechte Performance bei 6+ Spielern, zufällige Disconnects und kein konsistenter Spielzustand. Ein dedizierter Server löst diese Probleme und liefert eine 24/7 erreichbare Welt mit konfigurierbaren Regeln.</p>
 <p>Die offizielle Server-Software wird über Steam als eigenständige Anwendung verteilt (App-ID <strong>2278520</strong>) und unterstützt standardmäßig <strong>bis zu 16 Spieler</strong> über die Datei <code>enshrouded_server.json</code>. Der Server läuft unter Windows und Linux, ist CPU- und speicherintensiv und benötigt eine stabile Internetanbindung mit mindestens <strong>10 Mbit/s Upstream</strong> für 8 Spieler.</p>
-<p>2026 ist der dedizierte Server deutlich ausgereifter als in der Early-Access-Phase: Mod-Support, automatische Updates über SteamCMD, PvE-/PvP-Umschaltung pro Slot und verbesserte Speicherintervalle (alle 5 Minuten) machen ihn für private und öffentliche Communities gleichermaßen attraktiv. Wer den Aufwand des Selfhostings scheut, findet bei Anbietern wie <strong>hostazar</strong>, Nitrado oder GPortal fertig konfigurierte Pakete ab rund 12 € pro Monat.</p>
+<p>2026 ist der dedizierte Server deutlich ausgereifter als in der Early-Access-Phase: Mod-Support, automatische Updates über SteamCMD, PvE-/PvP-Umschaltung pro Slot und verbesserte Speicherintervalle (alle 5 Minuten) machen ihn für private und öffentliche Communities gleichermaßen attraktiv.</p>
 
 <h2>Hardware-Anforderungen für den Enshrouded-Server</h2>
 <p>Enshrouded ist im Vergleich zu ARK oder Valheim ein moderates Spiel, allerdings skaliert die Engine bei großen Basen und vielen NPCs spürbar. Die offiziellen Empfehlungen von Keen Games sind Minimalwerte – für ein flüssiges Spielerlebnis mit 8–16 Spielern empfehlen wir die Konfigurationen in der folgenden Tabelle:</p>
@@ -871,7 +871,7 @@ Get-ChildItem "D:\backup\enshrouded" | Where-Object LastWriteTime -lt (Get-Date)
 <p>Die wichtigste Entscheidung ist, ob der Server zu Hause, im Rechenzentrum des Vertrauens oder bei einem spezialisierten Game-Server-Anbieter läuft. Jede Variante hat klare Vor- und Nachteile:</p>
 <table>
   <thead>
-    <tr><th>Kriterium</th><th>Selfhosting (heim)</th><th>Root-Server (Hetzner, OVH)</th><th>Managed Game-Server (hostazar, Nitrado)</th></tr>
+    <tr><th>Kriterium</th><th>Selfhosting (heim)</th><th>Root-Server (Hetzner, OVH)</th><th>Managed Game-Server (z. B. Nitrado)</th></tr>
   </thead>
   <tbody>
     <tr><td>Monatliche Kosten</td><td>10–25 € Strom</td><td>35–80 €</td><td>12–35 €</td></tr>
@@ -884,13 +884,13 @@ Get-ChildItem "D:\backup\enshrouded" | Where-Object LastWriteTime -lt (Get-Date)
 </table>
 <p><strong>Selfhosting</strong> lohnt sich, wenn du bereits einen sparsamen Mini-PC (Intel N100, ~6 W Leerlauf) hast, technisch versiert bist und eine symmetrische Internetanbindung mit mindestens 50 Mbit/s Upstream besitzt. Nachteil: bei Stromausfall oder DSL-Reset ist der Server offline, und du brauchst DynDNS oder einen Tunnel-Anbieter.</p>
 <p><strong>Root-Server bei Hetzner, OVH oder IONOS</strong> sind der Mittelweg: ab <strong>38 €/Monat</strong> (Hetzner AX41-NVMe, AMD Ryzen 5 3600, 64 GB RAM, 512 GB NVMe) bekommst du genug Leistung für 2–3 parallel laufende Enshrouded-Instanzen. Du musst dich aber um Updates, Backups und Sicherheit selbst kümmern.</p>
-<p><strong>Managed Game-Server</strong> wie <strong>hostazar</strong> oder Nitrado bieten ein Web-Panel mit Start/Stop, Live-Konsole, Auto-Updates, grafischem Slot-Management und DDoS-Schutz ab <strong>12,99 €/Monat</strong> für 8 Slots. Für 16 Slots zahlst du rund <strong>19,99 €/Monat</strong>. Das ist die bequemste Variante, allerdings mit weniger Konfigurationsfreiheit.</p>
+<p>Für 16 Slots zahlst du rund 19,99 €/Monat . Das ist die bequemste Variante, allerdings mit weniger Konfigurationsfreiheit.</p>
 
 <h2>Kostenrechnung 2026: Total Cost of Ownership</h2>
 <p>Ein genauer Blick auf die Jahreskosten zeigt, dass die Unterschiede kleiner sind, als man denkt – dafür spart man bei Managed-Hosting viel Zeit.</p>
 <table>
   <thead>
-    <tr><th>Position</th><th>Selfhosting (Heim)</th><th>Root-Server (Hetzner)</th><th>Managed (hostazar 16 Slots)</th></tr>
+    <tr><th>Position</th><th>Selfhosting (Heim)</th><th>Root-Server (Hetzner)</th><th>Managed (16 Slots, Beispiel)</th></tr>
   </thead>
   <tbody>
     <tr><td>Hardware (anteilig)</td><td>120 € / Jahr</td><td>0 € (Mietmodell)</td><td>0 €</td></tr>
@@ -903,7 +903,7 @@ Get-ChildItem "D:\backup\enshrouded" | Where-Object LastWriteTime -lt (Get-Date)
     <tr><th>Gesamt</th><th>ca. 3 215 € / Jahr</th><th>ca. 2 016 € / Jahr</th><th>ca. 540 € / Jahr</th></tr>
   </tbody>
 </table>
-<p>Die versteckte Großposition ist die eigene Arbeitszeit. Wer beruflich oder privat wenig Zeit hat, ist mit einem Managed-Anbieter wie <strong>hostazar</strong> klar im Vorteil: Für 540 € pro Jahr bekommt man ein fertiges Paket, das sofort läuft, inklusive Web-Panel, deutscher Support, automatischer Steam-Updates und DDoS-Filterung. Wer hingegen Hobby-Admin ist und den Lernfaktor schätzt, spart mit einem Root-Server etwa 1 000 € pro Jahr im Vergleich zum Homelab – vorausgesetzt, man betreibt nur einen Server und nicht 20 parallel.</p>
+<p>Die versteckte Großposition ist die eigene Arbeitszeit. Wer hingegen Hobby-Admin ist und den Lernfaktor schätzt, spart mit einem Root-Server etwa 1 000 € pro Jahr im Vergleich zum Homelab – vorausgesetzt, man betreibt nur einen Server und nicht 20 parallel.</p>
 
 <h2>Häufige Probleme & Troubleshooting</h2>
 <p>Die häufigsten Stolpersteine in 2026 sind bekannt und gut dokumentiert. Hier die Top-5-Probleme mit Lösungen:</p>
@@ -927,15 +927,16 @@ Get-ChildItem "D:\backup\enshrouded" | Where-Object LastWriteTime -lt (Get-Date)
   <li><code>SaveGame</code> &ndash; sofortiges Speichern erzwingen</li>
   <li><code>Shutdown</code> &ndash; geordneter Server-Stopp</li>
 </ul>
-<p><strong>Zusätzliche Schutzmaßnahmen</strong> für öffentliche Server: Aktiviere einen <strong>DDoS-Schutz</strong> auf Netzwerkebene (z. B. Hetzner &bdquo;Advanced DDoS&ldquo; für 9 €/Monat oder kostenloser Schutz bei hostazar). Setze ein <strong>Slot-Limit unter 16</strong>, um die Performance zu stabilisieren. Ergänze eine externe <strong>Whitelist-Lösung</strong> über ein Bash-Script, das die <code>savegame/players/&lt;SteamID&gt;</code>-Verzeichnisse überwacht und fremde IDs ablehnt. Anti-Cheat-Plugins von Drittanbietern gibt es bislang keine offiziellen – die Community arbeitet 2026 an ersten Lua-Mods auf Basis des Steam-Workshop.</p>
+<p>Setze ein Slot-Limit unter 16 , um die Performance zu stabilisieren. Ergänze eine externe Whitelist-Lösung über ein Bash-Script, das die savegame/players/&lt;SteamID&gt; -Verzeichnisse überwacht und fremde IDs ablehnt. Anti-Cheat-Plugins von Drittanbietern gibt es bislang keine offiziellen – die Community arbeitet 2026 an ersten Lua-Mods auf Basis des Steam-Workshop.</p>
 
 <h2>Fazit: Welche Enshrouded-Hosting-Option passt zu dir?</h2>
-<p>Für die meisten Spielergruppen von 4–8 Mitgliedern ist ein <strong>Managed-Game-Server</strong> bei <strong>hostazar</strong> die sinnvollste Wahl: ab <strong>12,99 €/Monat</strong> mit 8 Slots und 19,99 € für 16 Slots bekommt man ein sofort lauffähiges System, deutschsprachigen Support, automatische Updates und DDoS-Schutz. Wer Wert auf 24/7-Verfügbarkeit und minimalen Wartungsaufwand legt, spart mit dieser Variante langfristig nicht nur Geld, sondern vor allem Nerven.</p>
+<p>Wer Wert auf 24/7-Verfügbarkeit und minimalen Wartungsaufwand legt, spart mit dieser Variante langfristig nicht nur Geld, sondern vor allem Nerven.</p>
 <p>Technisch versierte Nutzer mit vorhandener Hardware und guter Internetleitung können mit <strong>Selfhosting</strong> zwischen 100 und 200 € pro Jahr sparen, müssen aber Themen wie DynDNS, Port-Forwarding, USV und Watchdogs selbst lösen. Wer ohnehin einen Root-Server für andere Projekte (Minecraft, Webhosting, Game-Server-Business) betreibt, installiert Enshrouded einfach zusätzlich – die <code>enshrouded_server</code>-Binary verbraucht im Leerlauf kaum 5 % CPU und harmoniert gut mit anderen Container-Workloads.</p>
 <p>Egal welche Variante du wählst: Lege vor dem ersten produktiven Betrieb ein vollständiges Backup an, dokumentiere die wichtigsten Befehle in einer Textdatei und teste die Verbindung mit <code>nmap -sU -p 15636,15637 &lt;deine-IP&gt;</code>. Mit dieser Grundeinrichtung läuft dein Enshrouded-Server 2026 stabil, performant und sicher &ndash; und deine Community kann sich auf das konzentrieren, was wirklich zählt: gemeinsam Basen bauen, die Nebel durchkämmen und Drachen besiegen.</p>
     </div>
   </div>
 </main>
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
