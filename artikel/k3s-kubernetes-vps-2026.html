@@ -784,14 +784,14 @@
 
 <p>Bevor du K3s installierst, solltest du sicherstellen, dass dein VPS die Mindestanforderungen erfüllt. Für eine produktive Single-Node-Installation empfehlen wir mindestens 2 vCPU, 2 GB RAM und 20 GB SSD-Speicher. Für Multi-Node-Cluster oder produktive Workloads mit Datenbanken sind 4 GB RAM und mehr empfehlenswert.</p>
 
-<p>Als Betriebssystem eignen sich Ubuntu 22.04 / 24.04 LTS, Debian 12, Rocky Linux 9 oder AlmaLinux 9. K3s unterstützt offiziell alle gängigen Linux-Distributionen mit systemd. Bei hostazar.com kannst du aus zahlreichen OS-Images direkt wählen und in Sekunden provisionieren.</p>
+<p>Als Betriebssystem eignen sich Ubuntu 22.04 / 24.04 LTS, Debian 12, Rocky Linux 9 oder AlmaLinux 9. K3s unterstützt offiziell alle gängigen Linux-Distributionen mit systemd.</p>
 
 <p>Wichtig ist außerdem eine öffentliche IPv4-Adresse und idealerweise eine reservierte IPv6-Adresse. Die Firewall sollte die Ports 6443 (API), 10250 (kubelet) und 443 (Ingress) freigeben. Dein Domain-DNS sollte per A-Record auf die Server-IP zeigen, falls du externe Services anbieten möchtest.</p>
 
 <h3>Empfohlene VPS-Konfiguration</h3>
 <table border="1" cellpadding="6" cellspacing="0">
 <thead>
-<tr><th>Szenario</th><th>vCPU</th><th>RAM</th><th>SSD</th><th>Empfehlung hostazar.com</th></tr>
+<tr><th>Szenario</th><th>vCPU</th><th>RAM</th><th>SSD</th><th>Beispiel-Tarifstufe</th></tr>
 </thead>
 <tbody>
 <tr><td>Dev / Test</td><td>2</td><td>2 GB</td><td>20 GB</td><td>VPS S</td></tr>
@@ -914,7 +914,7 @@ spec:
 
 <p>Standardmäßig nutzt K3s den Local Path Provisioner, der dynamisch lokale Verzeichnisse unter <code>/var/lib/rancher/k3s/storage</code> anlegt. Dies ist ideal für Single-Node-Setups, in denen Pods auf dem gleichen Node wieder hochfahren. In Multi-Node-Clustern ohne Replikation kann es jedoch zu Datenverlust kommen, wenn ein Node ausfällt.</p>
 
-<p>Für produktive Setups empfehlen wir eine externe Storage-Lösung. Auf einem VPS bieten sich Network Block Devices, NFS-Server, Longhorn oder ein cloudnativer CSI-Driver an. Bei hostazar.com kannst du zusätzliche Block Storage Volumes bestellen und sie via iSCSI in den Cluster einbinden.</p>
+<p>Für produktive Setups empfehlen wir eine externe Storage-Lösung. Auf einem VPS bieten sich Network Block Devices, NFS-Server, Longhorn oder ein cloudnativer CSI-Driver an.</p>
 
 <p>Wichtig: Definiere in deinen Pods immer <code>persistentVolumeClaim</code>-Requests mit passender Storage-Class. Nutze für Datenbanken niemals den Local Path Provisioner in Multi-Node-Setups, sondern immer replizierten Storage wie Longhorn mit drei Replicas.</p>
 
@@ -928,7 +928,7 @@ spec:
 <tr><td>NFS</td><td>Abhängig vom Server</td><td>Statische Inhalte</td><td>Mittel</td></tr>
 <tr><td>Longhorn</td><td>Ja (3 Replicas)</td><td>Produktion, Datenbanken</td><td>Mittel</td></tr>
 <tr><td>Rook-Ceph</td><td>Ja</td><td>HA-Cluster</td><td>Hoch</td></tr>
-<tr><td>hostazar Block Storage</td><td>Ja (RAID-10)</td><td>Produktion auf hostazar.com</td><td>Niedrig</td></tr>
+
 </tbody>
 </table>
 
@@ -938,7 +938,7 @@ spec:
 
 <p>Alternativ kannst du auf schlanke Lösungen wie VictoriaMetrics statt Prometheus setzen – das spart RAM und CPU. Für Logs empfehlen wir Promtail oder Vector als Agent, der die Daten an Loki oder direkt an ein SIEM-System sendet.</p>
 
-<p>Beim Logging auf einem VPS ist die Festplattennutzung ein kritischer Faktor. Konfiguriere unbedingt Log-Rotation, setze Retention-Limits und überlege, ob du ältere Logs in einen Object Storage wie S3-kompatiblen Speicher auslagerst. Bei hostazar.com sind 100 GB S3-kompatibler Object Storage inklusive.</p>
+<p>Beim Logging auf einem VPS ist die Festplattennutzung ein kritischer Faktor. Konfiguriere unbedingt Log-Rotation, setze Retention-Limits und überlege, ob du ältere Logs in einen Object Storage wie S3-kompatiblen Speicher auslagerst.</p>
 
 <h3>Helm-Installation von kube-prometheus-stack</h3>
 <pre><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
@@ -974,6 +974,7 @@ helm install kube-prom prometheus-community/kube-prometheus-stack \
   </div>
 
 
+<p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
