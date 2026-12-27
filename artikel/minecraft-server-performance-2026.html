@@ -709,6 +709,17 @@
 <p>Die technische Basis von Minecraft hat sich seit dem Snapshot 1.21 stark verändert. Mojang nutzt nun standardmäßig die ARM-Native-Execution auf unterstützten Plattformen, während die Java-Edition auf GraalVM CE 23 läuft. Das eröffnet neue Tuning-Möglichkeiten, die in älteren Guides noch nicht berücksichtigt wurden. Server-Betreiber, die ihr Setup nicht aktualisieren, verschwenden im Schnitt 35-50 % ihrer Hardware-Ressourcen.</p>
 <p>In diesem Guide zeige ich dir Schritt für Schritt, wie du mit konkreten Befehlen, JVM-Argumenten und Paper-Konfigurationen das Maximum aus deinem Server herausholst. Alle Zahlen basieren auf Praxistests mit 50, 100 und 200 gleichzeitigen Spielern auf einem dedizierten Root-Server.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Hardware-Grundlagen: CPU, RAM und Storage im Vergleich</h2>
 <p>Die Wahl der Hardware ist die Grundlage jeder Performance-Optimierung. Für 2026 empfehle ich mindestens einen AMD EPYC 7402P oder Intel Xeon E-2388G, da diese CPUs bei Minecraft-typischen Single-Thread-Workloads 18-25 % schneller takten als Consumer-i7-CPUs der 12. Generation. Wichtig: Minecraft ist primär single-threaded, die Taktfrequenz pro Kern ist entscheidender als die Anzahl der Kerne.</p>
 <p>Beim RAM gilt 2026 die Faustregel: 1 GB pro 10 Spieler als Minimum, 1 GB pro 5 Spieler als komfortabler Puffer. Für 100 Spieler brauchst du also 10-20 GB zugewiesenen Heap-Space. SSD-NVMe ist Pflicht – eine SATA-SSD erzeugt bei 50 Spielern bereits 280 ms Chunk-Load-Spikes, eine NVMe bleibt konstant unter 40 ms.</p>
@@ -830,6 +841,17 @@ misc:
 </table>
 <p>Lösche regelmäßig Entities mit <code>/minecraft:kill @e[type=item]</code> oder installiere <strong>ClearLagg</strong> mit Auto-Removal-Intervall von 300 Sekunden. Drops und XP-Orbs sind die größten RAM-Fresser.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Plugins: Auswahl, RAM-Verbrauch und Reihenfolge</h2>
 <p>Jedes Plugin kostet 20-150 MB Heap-Space, selbst wenn es nichts tut. Die goldene Regel: maximal 25-30 Plugins auf einem mittelgroßen Survival-Server. Mehr Plugins = mehr Event-Listener = mehr CPU-Last. Jedes Plugin erhöht die Tick-Time um 0,3-1,2 ms pro aktivem Event.</p>
 <p>Essentielle Performance-Plugins für 2026:</p>
@@ -921,6 +943,17 @@ Nein. Bedrock-Server nutzen C++ und haben völlig andere Tuning-Parameter. Diese
     </div>
   </div>
 </main>
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -966,6 +999,7 @@ Nein. Bedrock-Server nutzen C++ und haben völlig andere Tuning-Parameter. Diese
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>
