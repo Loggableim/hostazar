@@ -785,6 +785,17 @@
 <p>Dazu kommt die Sicherheitskomponente. Ein Layer-3/4-DDoS mit 400 Gbit/s erreicht deinen Origin gar nicht mehr, wenn er an 300+ Edge-Standorten terminiert wird. TLS-Handshakes, HTTP/3-QUIC, Brotli-Kompression und Bot-Filterung passieren dann am Rand des Netzwerks statt auf deiner 8-Euro-VM.</p>
 <p>2026 hat sich das Angebot deutlich ausdifferenziert: Cloudflare dominiert mit einem aggressiven Free-Tier, BunnyCDN unterbietet alle beim Preis pro Gigabyte, und Fastly positioniert sich als kontrollierbare Edge-Plattform mit VCL und WASM-Compute. Dieser Guide vergleicht alle drei mit konkreten Zahlen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Testmethodik: So haben wir Cloudflare, BunnyCDN und Fastly verglichen</h2>
 <p>Für den Vergleich haben wir drei identische Origins aufgesetzt: eine Hetzner CX22 in Falkenstein (Deutschland), einen DigitalOcean-Droplet in New York (USA) und eine AWS EC2 t3.small in ap-southeast-1 (Singapur). Darauf liefen ein nginx 1.26 mit statischem HTML, ein WordPress 6.7 mit WooCommerce und eine Node.js-API mit <code>/api/*</code>-Endpunkten ohne Cache-Header.</p>
 <p>Gemessen wurde mit <code>k6</code> (10.000 Requests pro Region), WebPageTest aus Frankfurt, São Paulo und Singapur sowie einer <code>curl</code>-Schleife über 24 Stunden für die p95-TTFB. Zusätzlich haben wir die Cache-Hit-Rate nach identischem Tuning (statische Assets 1 Jahr, HTML 60 s, API bypass) verglichen.</p>
@@ -827,6 +838,17 @@
 <p>Für die meisten Websites unter 5 TB Traffic ist Cloudflare Free oder BunnyCDN die wirtschaftlich vernünftige Wahl. Fastly rechnet sich erst, wenn du Instant Purge, VCL-Kontrolle oder WASM-Compute wirklich brauchst — oder wenn du im Enterprise-Segment verhandelst und der Listenpreis ohnehin nicht gilt.</p>
 <p>Ein Punkt, der oft übersehen wird: Bei Cloudflare Free zahlst du mit deinen Daten. Der Free-Tier ist kein Verlustgeschäft, sondern ein Lead-Magnet für Enterprise-Verträge. Wenn DSGVO-Konformität und Datenhoheit kritisch sind, ist das ein Argument für Bunny (EU-Hosting in Falkenstein und Wien) oder für einen Cloudflare-Enterprise-Vertrag mit EU-Datenresidenz.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Performance: TTFB, Cache-Hit-Rate und Core Web Vitals</h2>
 <p>Unsere Median-TTFB bei Cache-Hit aus Frankfurt: Fastly 15 ms, Cloudflare 18 ms, BunnyCDN 22 ms. Aus São Paulo: Fastly 24 ms, Cloudflare 27 ms, Bunny 31 ms. Aus Singapur: Fastly 21 ms, Cloudflare 23 ms, Bunny 29 ms. Die Unterschiede sind konsistent, aber klein.</p>
 <p>Bei Cache-Miss (Origin in Falkenstein, Abruf aus New York) dreht sich das Bild: Fastly 96 ms, Cloudflare 118 ms, Bunny 131 ms. Hier zahlt sich Fastlys Backbone aus. Mit Argo Smart Routing verkürzt Cloudflare den Wert auf 96 ms — Gleichstand, aber für 0,10 USD/GB extra.</p>
@@ -928,6 +950,17 @@ sub vcl_fetch {
 <h3>Brauche ich für DSGVO-Konformität ein EU-CDN?</h3>
 <p>Nicht zwingend, aber es vereinfacht die Rechtslage erheblich. BunnyCDN betreibt EU-PoPs in Falkenstein und Wien und bietet EU-Datenresidenz ohne Aufpreis. Cloudflare bietet Datenresidenz nur in Enterprise-Verträgen. Wenn du personenbezogene Daten über den Edge verarbeitest — etwa IP-Adressen in Logs — ist ein EU-Anbieter oder ein Vertrag mit EU-Datenresidenz der saubere Weg.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1083,6 +1116,7 @@ sub vcl_fetch {
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

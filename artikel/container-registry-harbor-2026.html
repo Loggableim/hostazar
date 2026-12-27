@@ -799,6 +799,17 @@
 
 <p>Dieser Guide zeigt die komplette Strecke: Hardware-Dimensionierung, Installation per Docker Compose und Helm, TLS mit Let's Encrypt, Projektstruktur, Trivy-Scanning, Replikation, Backup-Strategie und Kosten. Alle Befehle sind auf Harbor 2.13 getestet.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Hardware-Dimensionierung und Voraussetzungen</h2>
 
 <p>Harbor ist kein Leichtgewicht. Die Installation besteht aus neun Containern: Core, Portal, Jobservice, Registry, Database (PostgreSQL 15), Redis, Trivy, Proxy (Nginx) und optional Exporter. Für ein Team bis 50 Entwickler mit 2.000 Images reicht folgende Konfiguration:</p>
@@ -919,6 +930,17 @@ client_max_body_size 0;</code></pre>
 
 <p>Mit <code>auto_onboard: true</code> werden Nutzer beim ersten Login automatisch angelegt. Die Gruppenzuordnung über <code>admin_group</code> spart manuelle Rechtevergabe. Achtung: OIDC-Nutzer können sich nicht mit lokalem Passwort einloggen – halte immer einen lokalen Admin-Account als Notfallzugang bereit.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Trivy-Scanning und Vulnerability-Policies</h2>
 
 <p>Harbor integriert Trivy als Scanner. Standardmäßig scannt es beim Push und danach täglich um 02:00 Uhr. Die Konfiguration in <code>harbor.yml</code> steuert Schweregrade:</p>
@@ -1055,6 +1077,17 @@ find /backup -name "harbor-*" -mtime +30 -exec rm -rf {} \;</code></pre>
 <h3>Wie sichere ich Harbor gegen Ransomware ab?</h3>
 <p>Drei Maßnahmen sind entscheidend: Erstens Backups auf ein immutables Ziel (S3 Object Lock oder Borg mit Append-Only-Repo). Zweitens Registry-Blobs als read-only mounten, wo möglich. Drittens Robot Accounts mit minimalen Rechten und kurzer Laufzeit. Zusätzlich hilft die Harbor-Retention-Policy, alte Tags automatisch zu löschen, was die Angriffsfläche reduziert.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1210,6 +1243,7 @@ find /backup -name "harbor-*" -mtime +30 -exec rm -rf {} \;</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

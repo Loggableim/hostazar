@@ -709,6 +709,17 @@
 <p>Die Version <strong>Compose Specification 2.6 (veröffentlicht im November 2025)</strong> bringt endlich offiziell Profile, umgebungsspezifische Overrides und einen nativen Modus für Rootless-Container. Damit entfällt das häufig genannte Argument, Compose sei „nicht produktionsreif". In Kombination mit <code>--wait</code>, <code>--watch</code> und dem neuen <code>include</code>-Schlüsselwort lassen sich komplexe Stacks reproduzierbar ausrollen.</p>
 <p>Gerade für KMU mit 2 bis 10 Mitarbeitern, die zwischen 2.000 und 80.000 Besucher pro Tag bedienen, ist Compose oft die goldene Mitte. Es bietet deklarative Konfiguration, reproduzierbare Deployments und genügt den Anforderungen von ISO 27001 und DSGVO, sofern Secrets sauber über externe Tools verwaltet werden. Die folgenden Best Practices zeigen, wie ein produktionstauglicher Stack aussieht.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Anforderungen an eine produktionstaugliche Umgebung</h2>
 <p>Bevor die erste <code>docker-compose.yml</code> geschrieben wird, müssen vier Grundvoraussetzungen erfüllt sein: ein aktueller Docker Engine (mindestens 27.x), aktivierte cgroup-v2-Unterstützung, ein dedizierter nicht-privilegierter Nutzer sowie ein gepflegtes Backup-Konzept. Auf Ubuntu 24.04 LTS ist cgroup-v2 seit 22.04 Standard, auf RHEL 9 und AlmaLinux 9 ebenso.</p>
 <p>Die Ressourcenplanung sollte auf der erwarteten Last basieren. Als Daumenregel gilt: 1 vCPU + 1 GB RAM pro 10 bis 15 aktive Container-Instanzen, plus 20 % Headroom. Ein typischer LAMP-Stack mit Nginx, PHP-FPM, MariaDB und Redis benötigt auf einem Hetzner CX32 (8 vCPU, 16 GB RAM, 17,90 €/Monat) Reserven für etwa 25.000 tägliche Besucher mit 50 ms p95-Antwortzeit.</p>
@@ -844,6 +855,17 @@ tmpfs:
 cap_drop: [ALL]
 cap_add: [NET_BIND_SERVICE]</code></pre>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Secrets und Konfigurationsmanagement</h2>
 <p>Hartkodierte Passwörter in <code>docker-compose.yml</code> sind der häufigste Grund für kompromittierte Stacks. Mit <strong>Docker Secrets</strong> (Swarm-Modus) oder externen Tools wie <strong>SOPS</strong> oder <strong>Vault</strong> lässt sich das verhindern. Für die meisten KMU-Setups reicht SOPS in Kombination mit AGE-Verschlüsselung aus.</p>
 <pre><code>services:
@@ -980,6 +1002,17 @@ borg prune --keep-daily=7 --keep-weekly=4 --keep-monthly=6</code></pre>
     </div>
   </div>
 </main>
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -1025,6 +1058,7 @@ borg prune --keep-daily=7 --keep-weekly=4 --keep-monthly=6</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>
