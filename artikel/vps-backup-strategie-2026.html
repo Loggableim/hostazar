@@ -784,6 +784,17 @@
 <p>Gleichzeitig sind die Preise für Object Storage gefallen. Backblaze B2 liegt 2026 bei rund <strong>6 US-Dollar pro TB und Monat</strong>, Wasabi bei etwa 6,99 US-Dollar, Hetzner Object Storage startet bei <strong>4,99 € für 1 TB</strong>. Eine saubere 3-2-1-Strategie kostet damit für einen typischen 80-GB-VPS weniger als 5 € im Monat – ein Bruchteil dessen, was ein Datenverlust kostet.</p>
 <p>Dieser Guide zeigt dir, wie du die 3-2-1-Regel auf einem VPS konkret umsetzt: mit restic oder borg, systemd-Timern, Verschlüsselung, Restore-Tests und einem belastbaren Disaster-Recovery-Playbook. Alle Befehle sind kopierfertig und für Debian 13 / Ubuntu 24.04 LTS getestet.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Die 3-2-1-Regel – und warum 3-2-1-1-0 heute Standard ist</h2>
 <p>Die klassische 3-2-1-Regel besagt: <strong>3 Kopien</strong> der Daten, auf <strong>2 verschiedenen Medientypen</strong>, davon <strong>1 Kopie offsite</strong>. Für einen VPS heißt das konkret: die Produktionsdaten auf dem Server, ein lokaler Snapshot oder Backup-Dump auf einem zweiten Volume, und ein verschlüsseltes Repository in einem Object Storage eines anderen Anbieters.</p>
 <p>2026 reicht das vielen Compliance-Anforderungen nicht mehr. Die erweiterte <strong>3-2-1-1-0-Regel</strong> ergänzt zwei Punkte: eine zusätzliche Kopie <strong>offline oder immutable</strong> (Air Gap, WORM-Storage, Band) und <strong>0 Fehler</strong> bei der Verifikation – also regelmäßig getestete Restores.</p>
@@ -881,6 +892,17 @@ screen -S mc -X save-on</code></pre>
 <p>Für die <strong>Immutability</strong>-Komponente der 3-2-1-1-0-Regel aktivierst du S3 Object Lock im Compliance-Modus mit z. B. 30 Tagen. Damit kann selbst ein Angreifer mit gültigen API-Keys die Backups der letzten 30 Tage nicht löschen. Backblaze B2 unterstützt Object Lock ebenfalls; Hetzner Object Storage bietet seit 2025 eine Immutability-Option.</p>
 <p>Kalkuliere die Kosten: 80 GB VPS, 60 % Änderungsrate, 12 Monate Retention ergeben bei restic-Dedup typischerweise <strong>150–250 GB</strong> im Repository – bei B2 also rund <strong>1,50 US-Dollar pro Monat</strong>. Selbst mit Object Lock und Versionierung bleibst du unter 3 Euro.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Automatisierung mit systemd-Timer statt Cron</h2>
 <p>Cron funktioniert, aber systemd-Timer bieten Logging, Abhängigkeiten und <code>RandomizedDelaySec</code> – wichtig, damit nicht alle VPS gleichzeitig um 03:00 Uhr den Storage fluten.</p>
 <pre><code># /etc/systemd/system/vps-backup.service
@@ -988,6 +1010,17 @@ diff -r /etc/nginx /tmp/restore-test/etc/nginx</code></pre>
 <h3>Wie teste ich mein Backup richtig?</h3>
 <p>Drei Ebenen: <code>restic check --read-data-subset=5%</code> für die Integrität, ein automatischer Snapshot-Alters-Check für die Vollständigkeit und mindestens quartalsweise ein vollständiger Restore auf einen frischen VPS inklusive Dienste-Start und Smoke-Tests. Dokumentiere die gemessene Dauer – nur so kennst du dein echtes RTO und merkst, ob deine Strategie im Ernstfall trägt.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1143,6 +1176,7 @@ diff -r /etc/nginx /tmp/restore-test/etc/nginx</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

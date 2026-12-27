@@ -787,6 +787,17 @@
 
 <p>Dieser Guide führt Schritt für Schritt durch die komplette Migration – von der Bestandsaufnahme über <code>rsync</code> und Datenbank-Dumps bis zum DNS-Cutover und Rollback-Plan. Die Zeitangaben sind realistisch für ein typisches WordPress-, Shopware- oder Laravel-Projekt mit 5 bis 50 GB Daten und 1 bis 5 Datenbanken. Rechnen Sie mit 3 bis 6 Stunden Arbeitszeit plus 24 bis 48 Stunden Beobachtungsphase.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Schritt 1: Bestandsaufnahme – was muss wirklich mit?</h2>
 
 <p>Vor dem ersten Befehl steht die Inventarisierung. Erfassen Sie alles, was die Website ausmacht: Dateien, Datenbanken, Cronjobs, DNS-Einträge, Mail-Konten, SSL-Zertifikate, externe API-Keys und Webhooks. Vergessene Cronjobs und Webhooks sind die häufigste Ursache für „die Seite läuft, aber irgendwas fehlt" nach dem Umzug.</p>
@@ -881,6 +892,17 @@ dig NS example.com</code></pre>
 
 <p>Nach dem Transfer vergleichen Sie die Dateianzahl und Größe auf beiden Seiten mit <code>du -sh</code> und <code>find /var/www/html -type f | wc -l</code>. Setzen Sie anschließend die Besitzrechte korrekt: <code>chown -R www-data:www-data /var/www/html</code> und für Verzeichnisse <code>find /var/www/html -type d -exec chmod 755 {} \;</code>, für Dateien <code>644</code>.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Schritt 6: Datenbanken migrieren</h2>
 
 <p>Datenbanken müssen konsistent gedumpt werden. Bei InnoDB-Tabellen sorgt <code>--single-transaction</code> für einen konsistenten Snapshot ohne Tabellen-Locks – die Live-Seite bleibt während des Dumps erreichbar. Bei MyISAM-Tabellen gibt es diese Option nicht, dort ist ein kurzes Wartungsfenster nötig.</p>
@@ -1009,6 +1031,17 @@ dig @9.9.9.9 +short example.com</code></pre>
 <h3>Kann ich die Migration ohne Ausfallzeit durchführen?</h3>
 <p>Eine echte Null-Ausfallzeit ist bei klassischem Hosting schwer, aber nahezu ausfallfrei möglich. Nutzen Sie inkrementelle rsync-Läufe, einen finalen kurzen Wartungsmodus von 5 bis 15 Minuten für den letzten Datenbank-Dump und eine niedrige DNS-TTL. Bei statischen Sites oder solchen mit Read-Only-Phase lässt sich der Wechsel komplett ohne sichtbare Unterbrechung durchführen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1164,6 +1197,7 @@ dig @9.9.9.9 +short example.com</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

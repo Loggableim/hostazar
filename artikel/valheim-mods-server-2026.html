@@ -787,6 +787,17 @@
 <p>Ebenfalls wichtig: Der Dedicated Server läuft nicht mehr zuverlässig mit uralten BepInEx-5.4.19-Builds. Die Thunderstore-Pakete <code>BepInExPack_Valheim</code> (denikson) liegen 2026 bei 5.4.22xx, Standalone-Builds von BepInEx 5.4.23.x funktionieren auf Linux ebenfalls. Der Unterschied ist praktisch: Das Thunderstore-Paket enthält bereits die passende <code>run_bepinex.sh</code> und die <code>unstripped_corlib</code>, die Valheim auf Linux zwingend braucht.</p>
 <p>Und schließlich: <strong>Crossplay und Mods schließen sich weiterhin aus.</strong> Valheims Crossplay läuft über PlayFab und umgeht die Unity-Netzwerkschicht, in die BepInEx seine Hooks setzt. Ein gemoddeter Server muss Crossplay deaktiviert haben, sonst können Konsolenspieler zwar joinen, aber Client-Mods werden nicht geladen und viele Mods werfen Exceptions.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Server-Hardware und Kosten: Was ein gemoddeter Valheim-Server braucht</h2>
 <p>Valheim ist kein Ressourcenfresser wie Rust oder ARK, aber Mods verändern das Bild deutlich. Ein Vanilla-Server mit vier Spielern kommt mit 2 GB RAM und einem vCore aus. Sobald Jotunn plus 20 bis 30 Mods geladen werden, steigt der Speicherbedarf auf 4 bis 6 GB, und die CPU-Last pro vCore geht bei Weltgenerierung und Zonen-Streaming auf 70 bis 90 Prozent.</p>
 <p>Faustregel für 2026: <strong>2 GB RAM pro 5 gleichzeitige Spieler, plus 1,5 bis 2 GB Grundlast für den Mod-Stack.</strong> Bei einem 10-Spieler-Server mit umfangreichem Modpack landet man also bei 6 bis 8 GB RAM und mindestens 3 dedizierten vCores.</p>
@@ -851,6 +862,17 @@ export LD_PRELOAD=./doorstop_libs/libdoorstop_x64.so
 <p>Die DLLs kommen in <code>BepInEx/plugins/</code>. Lege sie nicht in Unterordner, die Sonderzeichen enthalten – BepInEx scannt rekursiv, aber manche Mods mit eigenen AssetBundles brechen bei Leerzeichen im Pfad ab. Bewährt hat sich die Struktur <code>BepInEx/plugins/ModName/ModName.dll</code>.</p>
 <p>Wenn ein Spieler ohne die passenden Client-Mods joint, passiert je nach Mod eines von drei Dingen: Der Server kickt ihn mit „Incompatible version“, der Spieler sieht unsichtbare Entities und Rubberbanding, oder er fliegt nach 30 Sekunden mit einem Desync raus. <strong>Verteile deshalb immer ein vollständiges Modpack, keine Liste von Einzeldownloads.</strong></p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>ServerSync: Konfigurationen automatisch verteilen</h2>
 <p>ServerSync liest beim Start die <code>.cfg</code>-Dateien der anderen Mods und schickt die als „locked“ markierten Werte an jeden verbindenden Client. Damit ist gewährleistet, dass ein Spieler mit falscher Lokalkonfiguration trotzdem mit den Serverwerten spielt.</p>
 <p>Die Aktivierung erfolgt in der jeweiligen Mod-Config. Typisches Beispiel für eine <code>BepInEx/config/AzuCLLC.cfg</code>:</p>
@@ -920,6 +942,17 @@ Sync Settings = true</code></pre>
 <p>Ein Gameserver-Tarif mit 4 GB RAM kostet 7 bis 12 Euro, mit 8 GB RAM 14 bis 22 Euro. Ein VPS mit Root-Zugriff (z. B. 8 GB, 4 vCores) ist ab 8 bis 12 Euro verfügbar und für Mods meist die bessere Wahl, weil du eigene Startparameter und Umgebungsvariablen setzen kannst. Externer Backup-Speicher kostet etwa 1 Euro pro Monat zusätzlich.</p>
 
 <p>Hostazar ist ein Ratgeber- und Vergleichsportal und bietet selbst kein Hosting an. Konkrete Leistungen, Standorte, Tarife und Preise findest du beim jeweiligen Anbieter – prüfe sie dort vor einer Bestellung.</p>
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1075,6 +1108,7 @@ Sync Settings = true</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

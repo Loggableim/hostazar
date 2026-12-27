@@ -793,6 +793,17 @@
 <p>Dazu kommen Argumente, die sich nicht in Euro messen lassen: DSGVO-Konformität bei Arzt-, Anwalts- oder Personalgesprächen, keine Rate-Limits, keine Modell-Deprecations, eigene Diarisierung und die Möglichkeit, fein-getunte Modelle (Fine-Tuning auf Fachvokabular) einzusetzen.</p>
 <p>Dieser Guide zeigt konkret, welche Modelle 2026 relevant sind, welche Hardware Sie brauchen, wie Sie <code>faster-whisper</code> und <code>whisper.cpp</code> installieren, eine OpenAI-kompatible API in Docker betreiben und was das Ganze real kostet.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Whisper-Modelle 2026 im Vergleich</h2>
 <p>Die Modellfamilie hat sich seit <code>large-v3</code> deutlich verändert. <strong>large-v3-turbo</strong> (Oktober 2024) reduziert den Decoder von 32 auf 4 Layer, behält aber den Encoder — das Ergebnis ist 6- bis 8-mal schneller bei nahezu identischer Qualität. <strong>distil-large-v3</strong> und <strong>distil-large-v3.5</strong> sind destillierte Varianten mit 756M Parametern, die vor allem für Streaming interessant sind.</p>
 <table>
@@ -899,6 +910,17 @@ bash ./models/download-ggml-model.sh large-v3-turbo
 <p>Das Image lädt Modelle beim ersten Request automatisch von Hugging Face und cached sie im Volume. Mit <code>WHISPER__TTL=-1</code> bleiben sie dauerhaft im VRAM — der erste Request dauert dann 8 bis 15 Sekunden (Modell-Load), alle weiteren 200 bis 400 Millisekunden für kurze Clips.</p>
 <p>Für Diarisierung kombinieren Sie Speaches mit <strong>WhisperX</strong> oder <strong>pyannote.audio 3.1</strong> in einem separaten Container. WhisperX liefert Wort-Alignment über <code>wav2vec2</code> mit einer Genauigkeit von ±50 ms und Speaker-Labels pro Segment — das ist der Standard für Untertitel und Meeting-Protokolle.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Batch-Transkription und Performance-Tuning</h2>
 <p>Der größte Performance-Hebel ist die Batch-Größe. Whisper verarbeitet 30-Sekunden-Fenster; bei Batch-Größe 1 läuft die GPU zu 90 Prozent im Leerlauf. Faustregeln für eine 24-GB-GPU mit <code>large-v3-turbo</code>:</p>
 <table>
@@ -982,6 +1004,17 @@ for turn, _, speaker in result.itertracks(yield_label=True):
 <h3>Kann ich Whisper für Echtzeit-Transkription nutzen?</h3>
 <p>Bedingt. Whisper ist ein Offline-Modell und arbeitet mit 30-Sekunden-Fenstern. Für echte Echtzeit nutzen Sie <code>distil-large-v3.5</code> mit Chunk-Größe 1 Sekunde und <code>condition_on_previous_text=True</code>, oder Sie wechseln zu spezialisierten Streaming-Modellen wie <strong>NVIDIA Parakeet</strong> oder <strong>Kyutai STT</strong>. Latenzen unter 800 ms sind mit Whisper auf einer RTX 4090 erreichbar.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1137,6 +1170,7 @@ for turn, _, speaker in result.itertracks(yield_label=True):
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

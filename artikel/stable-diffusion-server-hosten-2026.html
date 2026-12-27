@@ -785,6 +785,17 @@
 <p>Hinzu kommt die technische Kontrolle: eigene LoRAs, ControlNet-Stacks, eigene Checkpoints, eigene Upscaler und ein lokaler API-Endpunkt, den du direkt in deine Anwendung einbinden kannst. Keine Modell-Zensur, keine Wasserzeichen, keine ToS-Änderungen von heute auf morgen.</p>
 <p>Dieser Guide führt dich von der GPU-Auswahl über Treiber- und CUDA-Setup bis zu ComfyUI im Docker-Container, API-Betrieb, Monitoring und Kostenoptimierung. Alle Befehle beziehen sich auf Ubuntu 24.04 LTS und NVIDIA-Treiber 570.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Hardware-Anforderungen im Überblick</h2>
 <p>Der limitierende Faktor ist und bleibt der VRAM. Die Rechenleistung bestimmt, wie schnell ein Bild fertig ist – der VRAM bestimmt, ob es überhaupt fertig wird. Läuft ein Modell nicht vollständig in den Speicher, weicht PyTorch auf Shared Memory aus und die Inferenz wird zehn- bis zwanzigmal langsamer.</p>
 <table>
@@ -854,6 +865,17 @@ pip install -r requirements.txt</code></pre>
 <p>Für den Dauerbetrieb legst du einen systemd-Service an, der ComfyUI mit <code>--listen 0.0.0.0 --port 8188</code> startet. Achte darauf, dass der Dienst nach einem Absturz automatisch neu startet (<code>Restart=always</code>) und dass die Logs via journald rotieren.</p>
 <p>Modelle gehören nicht ins Git-Verzeichnis. Setze stattdessen einen eigenen Pfad über <code>extra_model_paths.yaml</code> und lege Checkpoints, LoRAs, VAE und ControlNet auf ein separates Volume – das erleichtert Backups und Containerisierung erheblich.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Containerisierung mit Docker und GPU-Passthrough</h2>
 <p>Docker macht dein Setup reproduzierbar und trennt Laufzeitumgebung von Modellen. Voraussetzung ist das NVIDIA Container Toolkit, das die GPU in Container durchreicht.</p>
 <pre><code>curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey \
@@ -940,6 +962,17 @@ hf download black-forest-labs/FLUX.1-dev \
 <h3>Welche GPU ist 2026 das beste Preis-Leistungs-Verhältnis?</h3>
 <p>Die RTX 5090 mit 32 GB GDDR7 für etwa 2.300 bis 2.800 Euro ist der beste Allrounder – sie stemmt Flux.1 dev in FP16 und mehrere parallele Workflows. Wer sparen will, findet die RTX 4090 mit 24 GB gebraucht ab etwa 1.800 Euro und damit das beste Verhältnis aus Leistung und Preis.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1095,6 +1128,7 @@ hf download black-forest-labs/FLUX.1-dev \
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

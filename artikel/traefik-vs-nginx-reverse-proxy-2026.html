@@ -785,6 +785,17 @@
 <p>Der Kern des Vergleichs ist nicht „schneller oder langsamer“, sondern <strong>statische Konfiguration gegen dynamische Service Discovery</strong>. Wer täglich Container deployt, kämpft mit Nginx um jede `nginx.conf`-Zeile. Wer statische vHosts mit maximalem Durchsatz für statische Dateien betreibt, wird mit Traefik selten glücklicher.</p>
 <p>Dieser Guide vergleicht beide Proxies mit konkreten Benchmarks, Konfigurationsbeispielen, Preisen für Enterprise-Varianten und einer klaren Entscheidungsmatrix. Alle Zahlen sind Richtwerte aus typischen 4-vCPU-Setups (Hetzner CPX21, AMD EPYC, 8 GB RAM) und können je nach Kernel, TLS-Cipher und Backend stark abweichen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Traefik im Überblick: Architektur, Provider, Stärken</h2>
 <p>Traefik ist in Go geschrieben und wird als einzelnes Binary von rund 60 bis 80 MB ausgeliefert. Es gibt keine externen Abhängigkeiten, kein Lua, keine kompilierte Modul-Kette. Die Architektur besteht aus drei Bausteinen: <strong>EntryPoints</strong> (Ports wie 80/443), <strong>Routers</strong> (Regel-Matching) und <strong>Services</strong> (Backend-Ziele). Dazwischen sitzen <strong>Middlewares</strong> für Auth, Rate Limiting, Header-Manipulation und Redirects.</p>
 <p>Der eigentliche Vorteil ist das Provider-Modell. Traefik liest seine Konfiguration nicht aus einer Datei, sondern aus einem oder mehreren Providern: Docker, Docker Swarm, Kubernetes CRD, Kubernetes Gateway API, Consul Catalog, etcd, Nomad, Redis oder klassisch File. Startet ein neuer Container mit den passenden Labels, ist die Route in unter 500 Millisekunden aktiv – ohne Reload, ohne Downtime.</p>
@@ -873,6 +884,17 @@ server {
 <p>Nginx nutzt klassisch Certbot oder acme.sh plus systemd-Timer. Der Standard-Workflow: `certbot --nginx -d app.example.com --deploy-hook "systemctl reload nginx"`. Erneuerung alle 60 Tage, Zertifikate gültig 90 Tage. Das funktioniert zuverlässig, ist aber ein zweiter beweglicher Teil im System.</p>
 <p>Beide unterstützen mTLS. Traefik konfiguriert es über `tls.options` mit `clientAuthType: RequireAndVerifyClientCert`, Nginx über `ssl_client_certificate` und `ssl_verify_client on`. Für Zero-Trust-Setups mit SPIFFE oder internen CAs ist Traefik wegen der dynamischen Provider-Anbindung meist der einfachere Weg.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Kubernetes, Service Discovery und Load Balancing</h2>
 <p>In Kubernetes war der klassische <strong>ingress-nginx</strong>-Controller jahrelang De-facto-Standard. Das Projekt hat angekündigt, im März 2026 in den Ruhestand zu gehen – Neulinge sollten auf <strong>Gateway API</strong> setzen. Genau hier spielt Traefik seine Stärke aus: Es implementiert Gateway API und bietet zusätzlich eigene `IngressRoute`-CRDs.</p>
 <pre><code>apiVersion: traefik.io/v1alpha1
@@ -979,6 +1001,17 @@ location /api/ {
 <h3>Welcher Proxy ist sicherer?</h3>
 <p>Beide sind sicher, wenn sie aktuell gepatcht werden. Nginx hat durch ModSecurity und Coraza den ausgereifteren WAF-Stack. Traefik punktet mit eingebautem ForwardAuth für SSO und einfacherem mTLS-Management. Entscheidend ist weniger das Produkt als Patch-Disziplin, restriktive Docker-Socket-Rechte und ein sauberes TLS-Setup mit HSTS und modernen Ciphers.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1134,6 +1167,7 @@ location /api/ {
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

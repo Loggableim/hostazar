@@ -784,6 +784,17 @@
 <p>Der Treiber ist die Embedding-Dimension. Kleine Modelle wie <strong>all-MiniLM-L6-v2</strong> liefern 384 Dimensionen, <strong>BGE-base</strong> und <strong>e5-base</strong> liegen bei 768, <strong>OpenAI text-embedding-3-small</strong> bei 1536, <strong>text-embedding-3-large</strong> bei 3072. Jede Dimension kostet 4 Byte pro Vektor in float32 – bei 10 Millionen Chunks sind das schnell 60 GB RAM, bevor der Index überhaupt gebaut ist.</p>
 <p>Dazu kommt Filtering: „Finde die 5 ähnlichsten Absätze, aber nur aus Dokumenten von Mandant 42, die nach 2025 veröffentlicht wurden." Ohne Payload-Index wird daraus ein Full-Scan über alle Vektoren. Qdrant, Milvus und Chroma lösen das unterschiedlich gut – und genau darin unterscheiden sie sich 2026 am stärksten.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Die drei Kandidaten im Kurzprofil</h2>
 <table>
 <tr><th>Merkmal</th><th>Qdrant</th><th>Milvus</th><th>Chroma</th></tr>
@@ -880,6 +891,17 @@ res = col.query(query_texts=["Skalierung"], n_results=5)</code></pre>
 </ul>
 <p>Praxisregel für die Kapazitätsplanung: Rechnen Sie den float32-Wert, halbieren Sie ihn gedanklich durch SQ8 und planen Sie dann noch 40 % Puffer für Index, Payloads und Betriebssystem-Cache ein.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Docker-Setup: Installation in unter 10 Minuten</h2>
 <p><strong>Qdrant</strong> ist ein einzelner Container. Persistenz über ein Volume, fertig.</p>
 <pre><code>docker run -d --name qdrant \
@@ -965,6 +987,17 @@ docker compose ps
 <h3>Wann reicht pgvector statt einer dedizierten Vektordatenbank?</h3>
 <p>Solange Sie unter etwa einer Million Vektoren bleiben, keine hohen QPS-Anforderungen haben und Filter ohnehin über SQL laufen, ist pgvector die pragmatischste Lösung – keine zusätzliche Infrastruktur, ein Backup, eine Transaktion. Ab mehreren Millionen Vektoren oder sobald ANN-Parameter-Tuning und Quantisierung nötig werden, wird eine dedizierte Datenbank günstiger als das Hochskalieren der Postgres-Instanz.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1120,6 +1153,7 @@ docker compose ps
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>
