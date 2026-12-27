@@ -785,6 +785,17 @@
 <p>Der dritte Punkt ist die Netzwerk- und Datenkontrolle. Self-Hosted Runner können auf interne Datenbanken, private Registries oder ein lokales Kubernetes-Cluster zugreifen, ohne dass du alles über das öffentliche Internet exponierst. Das ist besonders für Staging-Deployments und Integrationstests relevant.</p>
 <p>Die Kehrseite: Du bist selbst für Updates, Sicherheit, Monitoring und Ausfälle verantwortlich. Dieser Guide zeigt dir den kompletten Weg von der VPS-Bestellung bis zum gehärteten, ephemeren Runner-Fleet.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>VPS-Auswahl: Specs, Anbieter und Preise 2026</h2>
 <p>Für CI/CD zählt vor allem Single-Core-Leistung und schnelle NVMe-I/O. Viele kleine Kerne bringen bei npm- oder Maven-Builds weniger als wenige schnelle Kerne. Als Faustregel gilt: <strong>ein vCPU-Kern pro parallelem Job</strong>, plus 1 bis 2 GB RAM pro Job.</p>
 <table>
@@ -875,6 +886,17 @@ TasksMax=4096</code></pre>
 <p>Runner-Groups (nur auf Org- und Enterprise-Ebene) erlauben dir, den Zugriff auf bestimmte Repositories zu beschränken. Das ist die wichtigste Absicherung gegen ungewollte Job-Ausführung aus fremden Repos. Lege mindestens zwei Groups an: <code>trusted</code> für Produktions-Deployments und <code>sandbox</code> für experimentelle Repos.</p>
 <p>Für große Setups lohnt sich <strong>Actions Runner Controller (ARC)</strong> auf Kubernetes oder die neueren <em>GitHub Actions Runner Scale Sets</em>. Damit skalierst du Runner-Pods bedarfsgesteuert auf null herunter und zahlst nur, wenn Jobs laufen. Für ein einzelnes Team mit einem VPS ist das Overkill – der manuelle Ansatz ist günstiger und transparenter.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Docker, Docker-in-Docker und Container-Jobs</h2>
 <p>Da der Runner direkt auf der VM läuft, hat er nativen Zugriff auf den Docker-Daemon. Container-Jobs funktionieren trotzdem, aber du musst den Socket in den Job-Container mounten:</p>
 <pre><code>jobs:
@@ -969,6 +991,17 @@ docker builder prune -af --filter "until=168h"</code></pre>
 <h3>Funktionieren auch ARM64- oder GPU-Runner self-hosted?</h3>
 <p>Ja, und das ist einer der stärksten Gründe für Self-Hosted. GitHub bietet ARM-Runner nur eingeschränkt und GPU-Runner gar nicht. Ein Hetzner CAX21 (ARM64, 4 vCPU, 8 GB) kostet rund 7 Euro im Monat und beschleunigt Multi-Arch-Builds erheblich. Für GPU-Workloads mietest du einen dedizierten Server mit NVIDIA-Karte und installierst den Runner wie oben beschrieben – achte nur darauf, dass der Benutzer <code>runner</code> in der <code>video</code>- und <code>render</code>-Gruppe ist.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1124,6 +1157,7 @@ docker builder prune -af --filter "until=168h"</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

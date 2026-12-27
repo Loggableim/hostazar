@@ -787,6 +787,17 @@
 
 <p>Dieser Guide zeigt dir, wie GGUF, GPTQ und AWQ technisch funktionieren, welches Format du für welchen Stack nimmst, wie du den Qualitätsverlust messbar prüfst und welche Server-Hardware 2026 dafür sinnvoll ist.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Grundlagen: Bits, Gruppen und Skalen</h2>
 
 <p>Ein Sprachmodell besteht aus Milliarden von Gewichten, die im Training als FP16 oder BF16 vorliegen – je 16 Bit. Quantisierung bildet diese Werte auf weniger Bits ab, meist 4 oder 8. Der einfachste Weg ist <strong>absmax-Quantisierung</strong>: Man nimmt den betragsmäßig größten Wert einer Gruppe, teilt ihn durch den maximal darstellbaren Integer und speichert den Skalierungsfaktor.</p>
@@ -876,6 +887,17 @@ vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ \
 
 <p>Kurzfassung: <strong>Einzelplatz und Mac → GGUF. GPU-Server mit vLLM → AWQ. Bestehende GPTQ-Pipeline oder ExLlama-Setup → GPTQ.</strong> Für Multi-User-Inferenz mit hohem Durchsatz ist AWQ in vLLM 2026 die klarste Wahl.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Qualitätsverlust messen: Perplexity, KL-Divergenz, Benchmarks</h2>
 
 <p>Perplexity allein sagt wenig aus. Ein Modell kann auf WikiText-103 eine Perplexity von 6,1 statt 5,9 haben und trotzdem bei Mathematik-Aufgaben 15 % schlechter abschneiden. Prüfe deshalb immer drei Ebenen:</p>
@@ -1014,6 +1036,17 @@ python -m llmcompressor.transformers \
 <h3>Welche Quantisierung für deutsche Sprachmodelle?</h3>
 <p>Für mehrsprachige Modelle gilt dieselbe Faustregel, aber achte auf die Kalibrierdaten. Bei AWQ und GPTQ sollte der Kalibriersatz deutschen Text enthalten, sonst verliert das Modell bei deutschen Aufgaben überproportional. GGUF-Q4_K_M ist hier robuster, weil keine Kalibrierung nötig ist.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1169,6 +1202,7 @@ python -m llmcompressor.transformers \
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

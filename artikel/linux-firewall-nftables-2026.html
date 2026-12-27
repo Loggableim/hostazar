@@ -785,6 +785,17 @@
 <p>Dazu kommt die atomare Regel-Anwendung: <code>nft -f ruleset.nft</code> lädt das komplette Regelwerk in einer einzigen Transaktion. Kein Zwischenzustand, in dem Pakete durchfallen. Für DevOps-Workflows mit Ansible oder Terraform ist das ein enormer Vorteil gegenüber dem zeilenweisen <code>iptables -A</code>.</p>
 <p>In diesem Guide baust du ein produktives Setup auf, das auf einem 5-Euro-VPS genauso läuft wie auf einem dedizierten 64-Core-Server bei Hetzner für 180 Euro im Monat.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Installation und Kernel-Voraussetzungen</h2>
 <p>Prüfe zuerst deine Kernel-Version. nftables benötigt mindestens Kernel 3.13, produktiv empfehlen wir aber 5.15 LTS oder neuer. Auf einem aktuellen Debian 13 oder Ubuntu 24.04 ist alles dabei.</p>
 <pre><code>uname -r
@@ -908,6 +919,17 @@ echo "net.ipv4.ip_forward=1" &gt;&gt; /etc/sysctl.d/99-forward.conf</code></pre>
 <p>Für IPv6 gilt dasselbe mit <code>net.ipv6.conf.all.forwarding=1</code>. Achte darauf, dass deine <code>inet</code>-Table beide Protokolle abdeckt. Ein häufiger Fehler: IPv4 ist dicht, IPv6 steht offen. Prüfe mit <code>nft list ruleset</code>, ob wirklich beide Familien Regeln haben.</p>
 <p>Bei einem WireGuard-Setup auf einem 4-Euro-VPS reicht Masquerading plus eine Forward-Regel für <code>wg0</code>. Der Durchsatz liegt auf einem Hetzner CX22 (2 vCPU, 4 GB RAM) bei rund 850 Mbit/s – die Firewall ist dabei nicht der Flaschenhals.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Docker und Container-Integration</h2>
 <p>Docker setzt seit Version 28 standardmäßig auf nftables statt iptables. Das ist gut, bringt aber eine Falle: Docker erstellt eigene Tables (<code>ip nat</code>, <code>ip filter</code>) und hängt sich in die Forward-Chain. Wenn deine eigene Forward-Policy <code>drop</code> ist, bricht der Container-Traffic zusammen.</p>
 <p>Die saubere Lösung ist eine eigene Base Chain mit niedrigerer Priority, die Docker-Traffic explizit akzeptiert:</p>
@@ -1003,6 +1025,17 @@ nft -f /tmp/nftables.rules</code></pre>
 <h3>Was kostet ein Server, auf dem nftables sinnvoll läuft?</h3>
 <p>nftables läuft auf jedem Linux ab Kernel 3.13. Ein 4-Euro-VPS (1 vCPU, 2 GB RAM) reicht für ein Regelwerk mit 10.000 Set-Einträgen locker aus. Für Routing mit Flowtable und hohem Durchsatz empfehlen wir mindestens 2 vCPU und 4 GB RAM – etwa einen Hetzner CX22 für rund 4 Euro oder einen Netcup VPS 1000 G11 für 6 Euro im Monat.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1158,6 +1191,7 @@ nft -f /tmp/nftables.rules</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>
