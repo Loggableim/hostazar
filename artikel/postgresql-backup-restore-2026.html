@@ -787,6 +787,17 @@
 
 <p>Dazu kommt der Faktor Mensch. In Auswertungen von Post-Mortems aus 2024 und 2025 waren <strong>über 60 % der schweren Datenverluste</strong> auf nicht getestete oder unvollständige Backups zurückzuführen – nicht auf Hardware-Ausfälle. Ein Backup, das nie restored wurde, ist eine Hypothese. Deshalb gehört in jede Strategie ein regelmäßiger Restore-Drill, idealerweise automatisiert in einer Staging-Umgebung.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>RPO, RTO und die Wahl der Backup-Methode</h2>
 
 <p>Bevor du einen einzigen Befehl tippst, definiere zwei Kennzahlen. <strong>RPO (Recovery Point Objective)</strong> beschreibt, wie viel Datenverlust akzeptabel ist – 5 Minuten, 1 Stunde, 24 Stunden. <strong>RTO (Recovery Time Objective)</strong> beschreibt, wie lange die Wiederherstellung dauern darf. Beide Werte bestimmen direkt, welche Methode du brauchst.</p>
@@ -885,6 +896,17 @@ FROM pg_stat_archiver;</code></pre>
 
 <p>Ein <code>failed_count</code> größer 0 bedeutet: Das Archiv hat Lücken. Solche Lücken machen PITR unmöglich – und man merkt es oft erst im Notfall. Setze ein Monitoring auf diese View, mit Alarm bei jedem fehlgeschlagenen Archivierungsversuch.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Point-in-Time-Recovery (PITR) in der Praxis</h2>
 
 <p>PITR bedeutet: Du spielst ein Basisbackup ein und rechnest anschließend WAL-Segmente bis zu einem exakten Zeitpunkt nach. Das ist der Moment, in dem du sagen kannst: „Setze den Cluster auf 09:42:00 Uhr zurück, drei Minuten vor dem fehlerhaften Deployment."</p>
@@ -1014,6 +1036,17 @@ pgbackrest --stanza=main info</code></pre>
 <h3>Kann ich ein PostgreSQL-Backup auf einen anderen Server mit anderer Version einspielen?</h3>
 <p>Bei <code>pg_dump</code>-Backups ja, solange die Zielversion gleich oder neuer ist. Ein Dump von PostgreSQL 15 lässt sich problemlos in 17 oder 18 einspielen. Umgekehrt funktioniert es nicht. Bei physischen Backups gilt das Gegenteil: Sie sind strikt an die Major-Version gebunden. Ein Cluster-Backup von 16 lässt sich nicht in 17 starten – dafür brauchst du <code>pg_upgrade</code> oder eine logische Migration über <code>pg_dumpall</code>.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1169,6 +1202,7 @@ pgbackrest --stanza=main info</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

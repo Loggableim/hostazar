@@ -794,6 +794,17 @@
 <p>Für Webhosting-Kunden bedeutet das konkret: weniger Abbrüche bei Verbindungswechsel (WiFi → LTE), schnellere Wiederaufnahme nach Netzwerkwechsel dank Connection Migration, und 0-RTT-Resumption für wiederkehrende Besucher. Google, Cloudflare und Facebook liefern bereits über 30 % ihres Traffics per QUIC aus.</p>
 <p>Dieser Guide zeigt die komplette Kette: Paketinstallation oder Source-Build, die vollständige Server-Block-Konfiguration, TLS-1.3-Zwang, UDP-443-Firewall, Testmethoden, Tuning-Parameter und die typischen Stolperfallen. Zielgruppe sind Admins, die einen eigenen VPS oder Root-Server betreiben – bei Shared Hosting ist HTTP/3 heute meist schon aktiv, ohne dass du eingreifen kannst.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Voraussetzungen: Nginx-Version, OpenSSL und Kernel</h2>
 <p>Prüfe zuerst, ob dein nginx-Binary überhaupt HTTP/3 kann. Der entscheidende Schalter ist <code>--with-http_v3_module</code>:</p>
 <pre><code>nginx -V 2&gt;&amp;1 | tr ' ' '\n' | grep -E 'http_v3|http_v2|openssl'
@@ -922,6 +933,17 @@ iptables -A INPUT -p udp --dport 443 -j ACCEPT</code></pre>
 <p>Für Server mit mehr als 1000 neuen Verbindungen pro Sekunde ist Retry Pflicht. Bei kleineren Sites kannst du es abschalten, um die Latenz zu drücken – dann greift nur der eingebaute 3-fache Amplification-Limit von QUIC.</p>
 <p>Ein oft vergessener Punkt: Manche Firmennetzwerke und öffentliche WLANs blockieren UDP komplett. Deshalb ist der TCP-Fallback nicht optional, sondern Pflicht. Entferne niemals <code>listen 443 ssl;</code>, nur weil QUIC läuft.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>HTTP/3 testen: curl, Browser und Online-Tools</h2>
 <p>Nach dem Reload (<code>nginx -t &amp;&amp; systemctl reload nginx</code>) prüfst du die Funktionsfähigkeit. Am zuverlässigsten mit einem curl-Build, der nghttp3 und ngtcp2 unterstützt:</p>
 <pre><code># Standard-curl unter Ubuntu 24.04 kann noch kein HTTP/3
@@ -1040,6 +1062,17 @@ access_log /var/log/nginx/access.log quic;</code></pre>
 <h3>Kann ich HTTP/3 hinter Cloudflare nutzen?</h3>
 <p>Ja, aber dann übernimmt Cloudflare QUIC zum Client und dein Origin spricht HTTP/2. In diesem Fall kannst du die QUIC-Direktiven in nginx deaktivieren und dir die UDP-Firewall-Regel sparen. Cloudflare aktiviert HTTP/3 im Free-Tarif über den Schalter „Network → HTTP/3" im Dashboard.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1195,6 +1228,7 @@ access_log /var/log/nginx/access.log quic;</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

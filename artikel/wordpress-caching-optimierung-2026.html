@@ -789,6 +789,17 @@
 
 <p>Dieser Guide baut den kompletten Stack von unten nach oben auf: OPcache für PHP-Bytecode, Redis für den Object Cache, Nginx FastCGI für Full-Page-Caching, ein CDN für die Edge – plus Messmethoden, Preisvergleiche und die typischen Fallstricke, an denen 80 % aller Setups scheitern.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Der vierstufige Caching-Stack im Überblick</h2>
 
 <p>Caching ist kein einzelnes Plugin, sondern ein Schichtenmodell. Jede Ebene fängt andere Arbeit ab, und die Wirkung multipliziert sich, statt sich zu addieren. Wer nur ein Plugin installiert und OPcache sowie Redis ignoriert, lässt typischerweise 60 % der möglichen Performance liegen.</p>
@@ -931,6 +942,17 @@ add_header X-FastCGI-Cache $upstream_cache_status;
 
 <p>Eine dringende Warnung: <strong>Betreibe niemals zwei Full-Page-Cache-Systeme parallel.</strong> WP Rocket plus Nginx FastCGI plus Cloudflare APO erzeugt dreifache Invalidierungslogik – du bekommst inkonsistente Inhalte und debugst Tage. Wähle eine Ebene pro Schicht und dokumentiere sie.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>CDN-Anbindung: Cloudflare, Bunny, Fastly</h2>
 
 <p>Das CDN ist die vierte Ebene und reduziert vor allem die Latenz für geografisch entfernte Besucher. Ein Nutzer in Singapur wartet auf einen Server in Frankfurt mindestens 180 ms pro Roundtrip – bei sechs Roundtrips sind das über eine Sekunde, bevor überhaupt gerendert wird.</p>
@@ -1080,6 +1102,17 @@ k6 run --vus 50 --duration 60s script.js
 <h3>Redis oder Memcached für den Object Cache?</h3>
 <p>Redis. Memcached ist minimal schneller bei reinen Get/Set-Operationen, unterstützt aber keine Datenstrukturen, keine Persistenz-Optionen und – entscheidend – keine Key-Prefixes pro Site. Für Multisite-Installationen oder mehrere WordPress-Instanzen auf einem Server ist Redis wegen <code>WP_REDIS_PREFIX</code> und <code>WP_REDIS_DATABASE</code> klar die bessere Wahl. Memcached lohnt nur, wenn du bereits eine Memcached-Infrastruktur betreibst oder extrem wenig RAM zur Verfügung hast.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1235,6 +1268,7 @@ k6 run --vus 50 --duration 60s script.js
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

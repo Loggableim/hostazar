@@ -787,6 +787,17 @@
 <p>Dazu kommt die Alerting-Engine: Grafana 12.x kann Regeln zentral verwalten, Schwellwerte über mehrere Panels hinweg auswerten und Benachrichtigungen per Telegram, Slack, E-Mail oder Webhook verschicken. Ein <code>node_load1</code> über 8 für zehn Minuten löst dann eine Nachricht aus, bevor Nutzer etwas merken.</p>
 <p>Der Kostenpunkt ist überschaubar. Ein Monitoring-Stack für 10 bis 20 VPS läuft problemlos auf einem 4-GB-VPS für 3,79 € bis 6,80 € im Monat (Hetzner CX22/CX32). Wer keine eigene Infrastruktur will, nutzt Grafana Cloud mit 10.000 Metrik-Serien, 50 GB Logs und 3 Nutzern im kostenlosen Tier.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Der Stack: Prometheus, Node Exporter, Loki und Grafana</h2>
 <p>Das Standard-Setup 2026 besteht aus vier Komponenten. <strong>Prometheus 3.x</strong> ist die Time-Series-Datenbank und zieht im Pull-Verfahren alle 15 Sekunden Metriken von den Zielen. <strong>Node Exporter 1.8+</strong> läuft auf jedem überwachten Host und stellt Systemmetriken unter <code>:9100/metrics</code> bereit.</p>
 <p><strong>Grafana 12.x</strong> ist die Visualisierungsschicht und fragt Prometheus über PromQL ab. <strong>Loki 3.x</strong> sammelt Logs und indiziert nur Labels statt des Volltexts – dadurch ist der Speicherbedarf rund 10- bis 20-mal geringer als bei Elasticsearch.</p>
@@ -915,6 +926,17 @@ rate(node_cpu_seconds_total{mode="iowait"}[5m]) * 100</code></pre>
 <p>Zusätzlich lohnt sich <code>node_systemd_unit_state{state="failed"}</code>, um abgestürzte Dienste zu erkennen, sowie <code>node_filesystem_avail_bytes</code> mit einem absoluten Schwellwert – 5 GB frei ist kritischer als 85 % belegt, wenn die Partition 500 GB groß ist.</p>
 <p>Für TLS-Zertifikate, die bald ablaufen, nutzt du den Blackbox Exporter mit dem <code>probe_ssl_earliest_cert_expiry</code>-Metric. Ein Alert bei weniger als 14 Tagen Restlaufzeit hat schon viele Lets-Encrypt-Ausfälle verhindert.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Dashboards: Fertige Vorlagen vs. eigene Panels</h2>
 <p>Grafana hat einen öffentlichen Dashboard-Katalog mit über 8.000 Vorlagen. Die wichtigsten IDs für VPS-Monitoring:</p>
 <table>
@@ -1023,6 +1045,17 @@ loki.write "central" {
 <h3>Lohnt sich Grafana Cloud oder ein eigener Monitoring-VPS?</h3>
 <p>Bis 10.000 Metrik-Serien und 50 GB Logs ist Grafana Cloud kostenlos und wartungsfrei – ideal für kleine Projekte. Ab etwa 20 Hosts oder langen Retention-Zeiten wird der eigene VPS günstiger: Ein 8-GB-Server für 6,80 € im Monat ersetzt schnell 29 $ plus nutzungsbasierte Kosten. Der eigene Stack kostet dafür Einrichtungs- und Wartungszeit.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1178,6 +1211,7 @@ loki.write "central" {
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

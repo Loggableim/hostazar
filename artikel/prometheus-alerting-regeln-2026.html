@@ -789,6 +789,17 @@
 
 <p>Der Aufwand lohnt sich messbar. Teams, die von 120 auf 12 Regeln konsolidiert haben, berichten in Postmortems von 60–80 % weniger Page-Nachrichten pro Woche bei gleichzeitig <em>höherer</em> Erkennungsrate echter Incidents. Das ist der eigentliche Gewinn: Signal-to-Noise.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Die Anatomie einer Prometheus-Rule-Datei</h2>
 
 <p>Alerting-Regeln liegen in YAML-Dateien, die Prometheus über <code>rule_files</code> lädt oder die der Prometheus Operator aus <code>PrometheusRule</code>-CRDs generiert. Eine Regel hat immer dieselbe Struktur: <code>alert</code>, <code>expr</code>, <code>for</code>, <code>labels</code>, <code>annotations</code>. Fehlt <code>for</code>, feuert der Alert sofort – das ist in 90 % der Fälle ein Fehler.</p>
@@ -928,6 +939,17 @@
 
 <p>Für die Recording Rules brauchst du je SLO vier Zeitreihen (1h, 5m, 6h, 30m) plus die langen Fenster für Tickets. Das sind bei 20 Services etwa 200 zusätzliche Series – vernachlässigbar. Der Gewinn: Dein Pager bleibt still, solange du innerhalb des Budgets bist, auch wenn die Fehlerrate kurzzeitig über einem willkürlichen Schwellwert liegt.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Labels, Annotations und Alert-Qualität</h2>
 
 <p>Ein Alert ohne Kontext ist eine Zumutung für den Bereitschaftsdienst um 3 Uhr nachts. Die Annotations sollten in 10 Sekunden beantworten: Was ist kaputt, wie schlimm, was ist der erste Schritt?</p>
@@ -1064,6 +1086,17 @@ spec:
 <h3>Wie teste ich Alerting-Regeln ohne Produktionsdaten?</h3>
 <p>Mit <code>promtool test rules</code> und synthetischen Zeitreihen im YAML-Format. Definiere Eingabe-Series mit <code>values: '0+600x20'</code> (Startwert, Inkrement, Anzahl Schritte), setze einen <code>eval_time</code> und prüfe mit <code>exp_alerts</code>, welche Alerts mit welchen Labels feuern. Der Test läuft offline, deterministisch und in Millisekunden – ideal für die CI-Pipeline.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1219,6 +1252,7 @@ spec:
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

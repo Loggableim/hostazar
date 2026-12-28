@@ -784,6 +784,17 @@
 <p>2026 ist die Lage klarer als noch vor drei Jahren. Terraform hat mit OpenTofu einen ernstzunehmenden Fork unter dem Dach der Linux Foundation, HashiCorp hat die BUSL-Lizenz beibehalten, und Ansible ist mit ansible-core 2.20 sowie Event-Driven Ansible erwachsen geworden. Gleichzeitig sind Managed-Service-Preise deutlich gestiegen, was Self-Hosting und damit beide Tools wieder attraktiver macht.</p>
 <p>Dieser Guide zeigt dir mit konkreten Befehlen, Preisen und Codebeispielen, wann welches Tool die richtige Wahl ist – und wie du sie sauber kombinierst. Zielgruppe sind Server-Admins, DevOps-Engineers und alle, die 2026 Infrastruktur reproduzierbar betreiben wollen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Die Kernfrage: Provisioning vs. Configuration Management</h2>
 <p>Terraform beschreibt den <strong>gewünschten Endzustand von Infrastruktur</strong>: fünf VMs, ein Load Balancer, ein Managed-Postgres, drei Subnetze. Es kennt den State, vergleicht ihn mit der Realität und leitet daraus einen Plan ab. Terraform weiß, dass eine VM existiert, und löscht sie wieder, wenn du sie aus dem Code entfernst.</p>
 <p>Ansible beschreibt dagegen den <strong>gewünschten Zustand eines Systems</strong>: nginx installiert, UFW aktiv, SSH-Port 2222, ein Deploy-User vorhanden. Ansible ist zustandslos – es gibt keinen State-File, der die Welt abbildet. Stattdessen fragt jedes Modul beim Ausführen nach, ob der Zielzustand bereits erreicht ist (Idempotenz).</p>
@@ -864,6 +875,17 @@
 </table>
 <p>Wichtig für die Praxis: Terraform arbeitet parallel über den Dependency-Graph und schafft 200 Ressourcen in unter zwei Minuten. Ansible arbeitet pro Host linear durch Tasks; bei 500 Hosts und 40 Tasks dauert ein Full-Run schnell 25 bis 45 Minuten. Mit <code>strategy: free</code> und <code>forks = 50</code> in der <code>ansible.cfg</code> lässt sich das deutlich verkürzen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Praxis: Infrastruktur mit Terraform provisionieren</h2>
 <p>Ein realistisches Setup bei Hetzner Cloud: drei Webserver, ein Load Balancer, ein privates Netz. Der Code ist überschaubar und in 15 Minuten geschrieben.</p>
 <pre><code>resource "hcloud_network" "main" {
@@ -973,6 +995,17 @@ groups:
 <h3>Was kostet der Betrieb beider Tools im Self-Hosting?</h3>
 <p>Ein Hetzner CCX13 mit 2 dedizierten vCPU und 8 GB RAM kostet 12,49 €/Monat und reicht für AWX plus einen OpenTofu-Runner. Rechne mit 2 bis 4 Stunden Setup und etwa einer Stunde Wartung pro Monat. Gegenüber AAP mit rund 100 €/Node/Jahr amortisiert sich das ab etwa 20 Managed Nodes.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1128,6 +1161,7 @@ groups:
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

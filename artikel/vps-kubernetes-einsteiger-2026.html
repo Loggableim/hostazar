@@ -709,6 +709,17 @@
 <p>Ein weiterer Vorteil: Du lernst die Komponenten wirklich kennen. Bei managed Kubernetes bekommst du ein funktionierendes Cluster, verstehst aber nicht, wie die Control Plane aufgebaut ist, wie ein Upgrade abläuft oder was passiert, wenn ein Node ausfällt. Gerade diese Themen sind im Berufsalltag eines DevOps-Engineers gefragt. Wer versteht, warum ein kubelet mit der API-Server-Komponente spricht oder wie etcd die Cluster-State speichert, kann später auch größere Cluster effizient betreiben oder troubleshooten.</p>
 <p>Zudem lässt sich ein VPS-Cluster flexibel skalieren. Du startest mit einer kleinen Single-Master-Architektur, ergänzt später Worker-Nodes oder hängst einen Loadbalancer für mehrere Control Planes an. Viele Anbieter erlauben das Hoch- oder Runterskalieren im laufenden Betrieb, sodass du nicht jedes Mal neu provisionieren musst. Für 2026 empfehlen wir den Start mit einem 1-CPU-Master und zwei 2-CPU-Workern – eine Konfiguration, die für die meisten Lern- und Testzwecke ausreicht.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Hardware-Anforderungen und empfohlene Provider 2026</h2>
 <p>Die offiziellen Kubernetes-Mindestanforderungen sind mit 2 GB RAM pro Node sehr knapp kalkuliert. In der Praxis benötigst du für ein flüssig laufendes Cluster mindestens 2 vCPUs und 4 GB RAM pro Node. Der Control-Plane-Node sollte sogar mit 4 GB RAM ausgestattet sein, da dort neben kubelet auch die API-Server-Komponente, etcd, scheduler und controller-manager laufen. Für Storage-intensive Workloads oder CI/CD-Pipelines empfehlen wir 8 GB RAM pro Node. Als Storage reichen 40 GB NVMe für den Anfang, plane aber mindestens 80 GB ein, wenn du Container-Images lokal cachen möchtest.</p>
 <p>Bei der Wahl des VPS-Providers spielen Standort, Netzwerkperformance und Preis-Leistungs-Verhältnis eine entscheidende Rolle. Deutsche Anbieter punkten mit DSGVO-Konformität und niedrigen Latenzen innerhalb Europas, während US-Anbieter oft günstigere Stundentarife bieten. Achte darauf, dass der Anbieter private Netzwerke (Private Network) und idealerweise Floating-IPs oder Loadbalancer unterstützt – beides ist für ein produktionsnahes Cluster-Setup nahezu Pflicht.</p>
@@ -816,6 +827,17 @@ sudo modprobe br_netfilter
 
 <p>Mit <code>apt-mark hold</code> verhinderst du automatische Updates, die das Cluster in einen inkonsistenten Zustand bringen könnten. Kubernetes-Updates werden gezielt mit <code>sudo kubeadm upgrade</code> durchgeführt – ein automatisches <code>apt upgrade</code> würde sonst die Versionsstände auf Master und Workern auseinanderlaufen lassen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Control Plane initialisieren und Cluster hochfahren</h2>
 <p>Auf dem Master-Node startest du die Initialisierung mit <code>kubeadm init</code>. Wichtig sind drei Parameter: die Pod-Network-CIDR (muss später mit dem CNI-Plugin übereinstimmen), die API-Server-Adresse und die Wahl des Service-Netzes. Wir verwenden das Standard-CIDR <code>10.244.0.0/16</code>, das mit Flannel und Cilium kompatibel ist. Für ein produktionsnahes Setup solltest du außerdem die <code>--control-plane-endpoint</code>-Option setzen, falls du später mehrere Master-Nodes ergänzen möchtest.</p>
 
@@ -985,6 +1007,17 @@ complete -F __start_kubectl k
     </div>
   </div>
 </main>
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -1030,6 +1063,7 @@ complete -F __start_kubectl k
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

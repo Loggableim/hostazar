@@ -63,6 +63,8 @@
   function clearConsent() {
     try {
       localStorage.removeItem(STORAGE_KEY);
+      // Also remove the legacy compat key so withdrawal is effective everywhere
+      localStorage.removeItem('hostazar_cookie_consent');
     } catch (e) {}
     consent = null;
   }
@@ -74,11 +76,15 @@
   }
 
   function pushAdSlots() {
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (e) {
-      /* ignore if script not ready yet */
-    }
+    // One push per <ins> element, otherwise only the first slot is filled.
+    var slots = document.querySelectorAll('ins.adsbygoogle');
+    slots.forEach(function () {
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {
+        /* ignore if script not ready yet */
+      }
+    });
   }
 
   function loadAdSense() {

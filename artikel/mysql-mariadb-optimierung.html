@@ -743,6 +743,17 @@
 <p>MariaDB bringt einige zusätzliche Storage Engines mit, darunter ColumnStore für analytische Workloads und Spider für verteilte Datenbanken. Diese Erweiterungen machen MariaDB besonders attraktiv für hybride Szenarien, in denen transaktionale und analytische Anfragen auf derselben Datenbank laufen.</p>
 <p>Der Query Optimizer analysiert eingehende SQL-Statements und wählt den effizientesten Ausführungsplan aus. Dazu nutzt er Statistiken über die Datenverteilung, die in den Tabellen gespeichert sind. Veraltete Statistiken führen häufig zu suboptimalen Ausführungsplänen, weshalb ein regelmäßiges ANALYZE TABLE empfehlenswert ist.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>InnoDB-Tuning: Buffer Pool und I/O-Optimierung</h2>
 <p>Der InnoDB Buffer Pool ist der wichtigste Performance-Hebel überhaupt, da er die Datenseiten im Speicher hält und somit Festplattenzugriffe minimiert. Die Faustregel lautet, den Buffer Pool auf 70-80% des verfügbaren RAMs zu konfigurieren. Bei einem dedizierten Datenbankserver mit 64 GB RAM sollten also etwa 50 GB für den Buffer Pool reserviert werden.</p>
 <pre><code># my.cnf Konfiguration für InnoDB
@@ -777,6 +788,17 @@ innodb_io_capacity_max = 4000</code></pre>
 <p>Covering Indizes enthalten alle Spalten, die eine Query benötigt, sodass die Datenseiten nicht aus der Tabelle geladen werden müssen. Dies ist besonders effektiv für SELECT-Statements, die nur wenige Spalten aus einer großen Tabelle abrufen. EXPLAIN zeigt an, ob ein Index als "Using index" m<a href="/artikel/ark-survival-ascended-server-hosten-2026" title="ARK Server Guide">ark</a>iert ist.</p>
 <p>Überflüssige Indizes sind eine häufige Ursache für langsame Schreiboperationen. Jeder Index muss bei INSERT, UPDATE und DELETE aktualisiert werden. Das Tool pt-duplicate-key-checker von Percona identifiziert redundante Indizes und schlägt Optimierungen vor. Eine regelmäßige Index-Analyse gehört zum Pflichtprogramm jedes DBAs.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Query-Optimierung mit EXPLAIN und Performance Schema</h2>
 <p>Das EXPLAIN-Statement ist das wichtigste Werkzeug zur Query-Analyse. Es zeigt den vom Optimizer gewählten Ausführungsplan, einschließlich der verwendeten Indizes, der Join-Reihenfolge und der geschätzten Zeilenzahlen. In <a href="/artikel/mysql-mariadb-optimierung" title="MySQL Optimierung">MySQL</a> 8.0 und MariaDB 10.6 liefert EXPLAIN FORMAT=JSON oder EXPLAIN ANALYZE noch detailliertere Informationen.</p>
 <p>Warnzeichen in EXPLAIN sind full table scans (type: ALL), temporäre Tabellen (Extra: Using temporary) und filesort-Operationen (Extra: Using filesort). Diese deuten auf fehlende oder ungeeignete Indizes hin. Die geschätzte Zeilenzahl in der rows-Spalte sollte mit der tatsächlichen Zeilenzahl übereinstimmen, andernfalls sind veraltete Statistiken die Ursache.</p>
@@ -838,6 +860,17 @@ INSERT INTO users (username, email, created_at) VALUES
   </div>
 
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -993,6 +1026,7 @@ INSERT INTO users (username, email, created_at) VALUES
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

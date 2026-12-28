@@ -709,6 +709,17 @@
 <p>Docker Swarm wird oft als „die einfache Alternative" zu Kubernetes positioniert. Diese Wahrnehmung ist teilweise berechtigt – die Lernkurve ist flacher, die Konfiguration minimalistischer. Doch die Realität 2026 zeigt: Swarm hat in den letzten Jahren signifikante Marktanteile verloren, während Kubernetes mit Erweiterungen wie K3s, K0s und managed Services wie EKS, AKS und GKE praktisch jeden Workload abdeckt – vom Edge-Computing bis zu Multi-Cluster-Setups mit 10.000+ Nodes.</p>
 <p>In diesem Guide vergleichen wir beide Systeme mit konkreten Zahlen, Benchmarks und CLI-Befehlen. Du erfährst, wann Swarm noch sinnvoll ist, wo Kubernetes glänzt und welche Kosten 2026 bei beiden Varianten anfallen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>Architektur im Vergleich: Manager-Worker vs. Control-Plane</h2>
 <p>Docker Swarm verwendet ein <strong>Manager-Worker-Modell</strong> mit Raft-Konsensus. Standardmäßig läuft ein Manager mit einem oder mehreren Workern, wobei empfohlen wird, mit <strong>3 oder 5 Managern</strong> zu arbeiten, um Quorum-Ausfälle zu tolerieren. Jeder Manager hält den kompletten Cluster-Zustand im Speicher und über das interne Raft-Log. Bei einem 5-Node-Setup kann der Ausfall von 2 Nodes kompensiert werden, ohne dass der Cluster seine Funktionsfähigkeit verliert.</p>
 <p>Kubernetes trennt konsequenter zwischen <strong>Control Plane und Worker Nodes</strong>. Die Control Plane besteht typischerweise aus Komponenten wie kube-apiserver, etcd, kube-scheduler und kube-controller-manager. In produktiven Setups läuft etcd als separater Cluster mit 3 oder 5 Nodes, was bei AWS EKS zwischen <strong>180 und 520 USD pro Monat</strong> allein für etcd-Backup-Storage ausmachen kann.</p>
@@ -775,6 +786,17 @@ readinessProbe:
 <p>Diese Probes ermöglichen Rolling Updates ohne Downtime. Bei einem Canary Deployment mit Argo Rollouts liegt die durchschnittliche Deployment-Dauer bei <strong>2,4 Sekunden</strong> pro Batch, während Swarms <code>--update-parallelism</code> mit Delay-Sekunden zwischen 5 und 30 arbeitet und keine automatische Rollback-Logik bietet.</p>
 <p>Bei Hardwareausfällen reagiert Swarm schneller, da der Failover-Mechanismus direkt im Manager-Quorum verankert ist. Kubernetes benötigt je nach Cloud-Provider zwischen <strong>30 und 120 Sekunden</strong>, bis ein Pod auf einem gesunden Node neu geplant wird – abhängig von <code>pod-eviction-timeout</code> (Default: 5 Minuten, in Produktion oft auf 30 Sekunden reduziert).</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Service Mesh und Networking im Detail</h2>
 <p>Swarm bringt ein eingebautes Overlay-Netzwerk mit, das VXLAN oder Encryption (IPsec) nutzt. Standardmäßig kommunizieren alle Services über das <code>ingress</code>-Netzwerk, das auf Port 80 und 443 lauscht. DNS-basierte Service Discovery ist automatisch aktiv: Ein Service namens <code>api</code> ist unter <code>api</code>, <code>api.network</code> und als Load-Balanced VIP unter <code>10.0.0.X</code> erreichbar.</p>
 <p>Kubernetes setzt auf CNI-Plugins (Container Network Interface). Die gängigsten Lösungen 2026 sind:</p>
@@ -875,6 +897,17 @@ rules:
     </div>
   </div>
 </main>
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
@@ -920,6 +953,7 @@ rules:
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>

@@ -785,6 +785,17 @@
 <p>Typische Einsatzfälle in der Praxis: Ein Support-Bot, der immer im Markenton antwortet. Ein Code-Assistent, der eure interne API-Struktur kennt. Ein Klassifikator, der deutschsprachige Tickets in 14 Kategorien sortiert. In all diesen Fällen schlägt ein fine-getuntes 7B-Modell ein GPT-4-Prompting-Setup – bei einem Bruchteil der Inferenzkosten.</p>
 <p>Der wirtschaftliche Hebel ist enorm: Ein fine-getuntes Qwen2.5-7B auf einer gemieteten GPU kostet dich bei 1 Mio. Tokens pro Tag rund 3–8 € im Monat. Dieselbe Last über eine kommerzielle API liegt schnell bei 400–900 €.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige</span>
+  <ins class="adsbygoogle"
+       style="display:block; text-align:center;"
+       data-ad-layout="in-article"
+       data-ad-format="fluid"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8409066803"></ins>
+</div>
 <h2>LoRA verstehen: Die Mathematik hinter Low-Rank Adaptation</h2>
 <p>Full Fine-Tuning eines 7B-Modells bedeutet, 7 Milliarden Parameter zu aktualisieren. Das braucht rund 80–100 GB VRAM nur für Optimizer-States (AdamW speichert zwei Momente pro Parameter in FP32) – plus Modellgewichte und Aktivierungen. Auf einer RTX 4090 mit 24 GB ist das unmöglich.</p>
 <p><strong>LoRA (Low-Rank Adaptation)</strong> löst das Problem elegant. Statt die Originalgewichte zu verändern, friert LoRA sie ein und fügt parallel kleine Matrizen hinzu. Für eine Gewichtsmatrix W der Dimension 4096×4096 werden zwei Matrizen A (4096×r) und B (r×4096) trainiert, wobei der Rang <em>r</em> typischerweise zwischen 8 und 64 liegt. Die Ausgabe ist W·x + (α/r)·B·A·x.</p>
@@ -853,6 +864,17 @@ print('bnb', bnb.__version__)"</code></pre>
 <p>Für Klassifikations- oder Extraktionsaufgaben brauchst du weniger Daten: 300–800 saubere Beispiele reichen oft. Für Stil-Transfer oder komplexe Reasoning-Ketten plane 2.000–10.000 ein. Ein brauchbarer Startpunkt ist ein 90/10-Split in Training und Evaluation – ohne Eval-Set fliegst du blind.</p>
 <p>Prüfe deinen Datensatz vor dem Training mit einem Token-Längen-Histogramm. Wenn 5 % der Beispiele über 4.096 Token liegen, schneidet <code>max_seq_length</code> sie ab und du verlierst genau die interessanten langen Antworten.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Artikelmitte</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="5782903467"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <h2>Praxis: LoRA-Training mit Hugging Face PEFT und TRL</h2>
 <p>Hier ist ein vollständiges, lauffähiges Trainingsskript für ein 7B-Modell mit QLoRA:</p>
 <pre><code>import torch
@@ -998,6 +1020,17 @@ ollama run mein-modell</code></pre>
 <h3>Wie erkenne ich, ob mein Modell overfittet?</h3>
 <p>Drei Signale: Der Trainings-Loss fällt unter 0,4, während die Antworten auf zurückgehaltenen Testbeispielen schlechter werden. Das Modell wiederholt Formulierungen aus dem Trainingsdatensatz wörtlich. Und die Antworten werden kürzer und generischer als beim Basismodell. Gegenmaßnahmen: Epochen reduzieren, <code>lora_dropout</code> auf 0,1 erhöhen, Rank senken oder mehr diverse Trainingsdaten ergänzen.</p>
 
+
+<!-- AdSense slot (reserved space) -->
+<div class="ad-slot ad-slot--responsive" role="complementary" aria-label="Werbung">
+  <span class="ad-slot-label">Anzeige — Ende des Artikels</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-9094916118868532"
+       data-ad-slot="8550656701"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <section class="related-section">
   <h4 class="related-heading">&#128214; &#196;hnliche Artikel</h4>
   <div class="related-grid">
@@ -1153,6 +1186,7 @@ ollama run mein-modell</code></pre>
     <div class="footer-bottom">
       <span>&copy; 2026 hostazar.com</span>
       <span>
+        <a href="/kontakt">Kontakt</a> &middot;
         <a href="/impressum">Impressum</a> &middot;
         <a href="/datenschutz">Datenschutz</a> <a href="/datenschutz">Datenschutz</a>middot;
         <a href="#" onclick="window.hzReopenBanner();return false;">Cookie-Einstellungen</a>
