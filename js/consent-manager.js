@@ -364,8 +364,34 @@
     }
   };
 
+  /* ---- Consent Controls Binding (Header/Footer) ----
+     The withdraw button and the "Cookie-Einstellungen" footer links are
+     wired in the HTML via inline onclick attributes — but the site CSP
+     (script-src without 'unsafe-inline') blocks inline event handlers,
+     so those clicks never fired. Bind them here via addEventListener
+     (CSP-compliant) and strip the inline attribute to avoid double
+     execution if the CSP is ever relaxed. */
+  function bindConsentControls() {
+    var withdrawBtn = document.getElementById('hzWithdrawConsent');
+    if (withdrawBtn) {
+      withdrawBtn.removeAttribute('onclick');
+      withdrawBtn.addEventListener('click', function () {
+        window.hzWithdrawConsent();
+      });
+    }
+    var links = document.querySelectorAll('a[onclick*="hzReopenBanner"]');
+    links.forEach(function (link) {
+      link.removeAttribute('onclick');
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.hzReopenBanner();
+      });
+    });
+  }
+
   /* ---- Init ---- */
   function init() {
+    bindConsentControls();
     var saved = loadConsent();
     if (saved && saved.preferences) {
       // Consent already given — apply it silently
